@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="990" viewBox="0 0 1100 990" role="img" aria-labelledby="title description">
+<title id="title">Management observability and runtime security</title>
+<desc id="description">On the management cluster, Hubble Timescape Lite imports Cilium identities, nodes and policies from the Kubernetes API and accepts a site-configured Hubble flow export through its push and stream APIs. Optional Tetragon applies an example file-open TracingPolicy. Timescape Lite stores data in a ClickHouse sidecar with short example retention and exposes metrics to OpenShift user workload monitoring. Hosted tenants are separate Kubernetes APIs; their observability is site-owned or added per tenant.</desc>
+<defs>
+<marker id="arrow-delivery" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#4C6FFF"/></marker>
+<marker id="arrow-protocol" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#00875A"/></marker>
+<marker id="arrow-api" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7A5AF8"/></marker>
+<marker id="arrow-supply" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#D96C00"/></marker>
+<marker id="arrow-telemetry" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#147D92"/></marker>
+<marker id="arrow-trust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#C93756"/></marker>
+<style>
+.heading{font:700 30px system-ui,-apple-system,sans-serif;fill:#172B4D}
+.subheading{font:500 17px system-ui,-apple-system,sans-serif;fill:#5E6C84}
+.zone-title{font:700 18px system-ui,-apple-system,sans-serif;fill:#42526E}
+.zone-note{font:500 14px system-ui,-apple-system,sans-serif;fill:#6B778C}
+.node-title{font:700 18px system-ui,-apple-system,sans-serif;fill:#172B4D}
+.node-line{font:500 15px system-ui,-apple-system,sans-serif;fill:#344563}
+.edge-label{font:650 12.5px system-ui,-apple-system,sans-serif;fill:#344563}
+.badge{font:700 11.5px system-ui,-apple-system,sans-serif;fill:#5E6C84}
+.legend{font:600 12.5px system-ui,-apple-system,sans-serif;fill:#344563}
+</style>
+</defs>
+<rect width="1100" height="990" fill="#F7F9FC"/>
+<text x="36" y="46" class="heading" text-anchor="start">Management observability and runtime security</text>
+<text x="36" y="78" class="subheading" text-anchor="start">Optional bands 40 and 50 add Tetragon, Hubble Timescape Lite and user workload monitoring.</text>
+<g id="zone-sources">
+<rect x="20" y="105" width="280" height="545" rx="18" fill="#FFFFFF" fill-opacity="0.72" stroke="#C7D1E0" stroke-width="1.5" stroke-dasharray="8 6"/>
+</g>
+<g id="zone-store">
+<rect x="650" y="105" width="430" height="545" rx="18" fill="#FFFFFF" fill-opacity="0.72" stroke="#C7D1E0" stroke-width="1.5" stroke-dasharray="8 6"/>
+</g>
+<g id="zone-tenants">
+<rect x="250" y="705" width="600" height="220" rx="18" fill="#FFFFFF" fill-opacity="0.72" stroke="#C7D1E0" stroke-width="1.5" stroke-dasharray="8 6"/>
+</g>
+<g id="connections">
+<path d="M 285 290 L 322 290 L 322 360 L 360 360" fill="none" stroke="#147D92" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="12 5 3 5" marker-end="url(#arrow-telemetry)"/>
+<path d="M 285 190 L 760 190 L 760 210" fill="none" stroke="#7A5AF8" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-api)"/>
+<path d="M 640 392 L 652 392 L 652 318 L 665 318" fill="none" stroke="#147D92" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="12 5 3 5" marker-end="url(#arrow-telemetry)"/>
+<path d="M 862 425 L 862 480" fill="none" stroke="#147D92" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="12 5 3 5" marker-end="url(#arrow-telemetry)"/>
+<path d="M 550 755 L 550 690 L 500 690 L 500 485" fill="none" stroke="#C93756" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 5"/>
+</g>
+<g id="zone-labels">
+<g id="zone-label-sources">
+<rect x="32" y="114" width="210.4" height="33" rx="6" fill="#FFFFFF" fill-opacity="0.97"/>
+<text x="40" y="136" class="zone-title" style="font-size:18.0px" text-anchor="start">Management sources</text>
+</g>
+<g id="zone-label-store">
+<rect x="662" y="114" width="210.4" height="33" rx="6" fill="#FFFFFF" fill-opacity="0.97"/>
+<text x="670" y="136" class="zone-title" style="font-size:18.0px" text-anchor="start">Management band 50</text>
+</g>
+<g id="zone-label-tenants">
+<rect x="262" y="714" width="253.6" height="33" rx="6" fill="#FFFFFF" fill-opacity="0.97"/>
+<text x="270" y="736" class="zone-title" style="font-size:18.0px" text-anchor="start">Hosted tenant boundary</text>
+</g>
+</g>
+<g id="nodes">
+<g id="cilium">
+<rect x="35" y="165" width="250" height="155" rx="14" fill="#FFF4D6" stroke="#7A869A" stroke-width="1.6"/>
+<text x="51" y="194" class="node-title" style="font-size:18.0px" text-anchor="start">Management Cilium</text>
+<text x="52" y="220" class="node-line" style="font-size:15.0px" text-anchor="start">•</text>
+<text x="71" y="220" class="node-line" style="font-size:15.0px" text-anchor="start">Hubble flows</text>
+<text x="52" y="243" class="node-line" style="font-size:15.0px" text-anchor="start">•</text>
+<text x="71" y="243" class="node-line" style="font-size:15.0px" text-anchor="start">identities + nodes</text>
+<text x="52" y="266" class="node-line" style="font-size:15.0px" text-anchor="start">•</text>
+<text x="71" y="266" class="node-line" style="font-size:15.0px" text-anchor="start">network policies</text>
+</g>
+<g id="tetragon">
+<rect x="35" y="465" width="250" height="155" rx="14" fill="#FFF4D6" stroke="#7A869A" stroke-width="1.6"/>
+<text x="51" y="494" class="node-title" style="font-size:18.0px" text-anchor="start">Tetragon · band 40</text>
+<text x="52" y="520" class="node-line" style="font-size:15.0px" text-anchor="start">•</text>
+<text x="71" y="520" class="node-line" style="font-size:15.0px" text-anchor="start">runtime security</text>
+<text x="52" y="543" class="node-line" style="font-size:15.0px" text-anchor="start">•</text>
+<text x="71" y="543" class="node-line" style="font-size:15.0px" text-anchor="start">optional band</text>
+<text x="52" y="566" class="node-line" style="font-size:15.0px" text-anchor="start">•</text>
+<text x="71" y="566" class="node-line" style="font-size:15.0px" text-anchor="start">example TracingPolicy</text>
+</g>
+<g id="export">
+<rect x="360" y="300" width="280" height="185" rx="14" fill="#F1F3F5" stroke="#7A869A" stroke-width="1.6"/>
+<text x="376" y="329" class="node-title" style="font-size:18.0px" text-anchor="start">Timescape export</text>
+<text x="377" y="355" class="node-line" style="font-size:15.0px" text-anchor="start">•</text>
+<text x="396" y="355" class="node-line" style="font-size:15.0px" text-anchor="start">push API · port 4260</text>
+<text x="377" y="378" class="node-line" style="font-size:15.0px" text-anchor="start">•</text>
+<text x="396" y="378" class="node-line" style="font-size:15.0px" text-anchor="start">stream API · port 4261</text>
+<text x="377" y="401" class="node-line" style="font-size:15.0px" text-anchor="start">•</text>
+<text x="396" y="401" class="node-line" style="font-size:15.0px" text-anchor="start">site-configured export</text>
+</g>
+<g id="lite">
+<rect x="665" y="210" width="395" height="215" rx="14" fill="#F2ECFF" stroke="#7A869A" stroke-width="1.6"/>
+<text x="681" y="239" class="node-title" style="font-size:18.0px" text-anchor="start">Hubble Timescape Lite · band 50</text>
+<text x="682" y="265" class="node-line" style="font-size:15.0px" text-anchor="start">•</text>
+<text x="701" y="265" class="node-line" style="font-size:15.0px" text-anchor="start">ingester + Kubernetes importer</text>
+<text x="682" y="288" class="node-line" style="font-size:15.0px" text-anchor="start">•</text>
+<text x="701" y="288" class="node-line" style="font-size:15.0px" text-anchor="start">ClickHouse sidecar (emptyDir)</text>
+<text x="682" y="311" class="node-line" style="font-size:15.0px" text-anchor="start">•</text>
+<text x="701" y="311" class="node-line" style="font-size:15.0px" text-anchor="start">1 h flow retention in the example</text>
+<text x="682" y="334" class="node-line" style="font-size:15.0px" text-anchor="start">•</text>
+<text x="701" y="334" class="node-line" style="font-size:15.0px" text-anchor="start">network policy restricts access</text>
+</g>
+<g id="monitoring">
+<rect x="665" y="480" width="395" height="140" rx="14" fill="#F2ECFF" stroke="#7A869A" stroke-width="1.6"/>
+<text x="681" y="509" class="node-title" style="font-size:18.0px" text-anchor="start">OpenShift monitoring · band 50</text>
+<text x="682" y="535" class="node-line" style="font-size:15.0px" text-anchor="start">•</text>
+<text x="701" y="535" class="node-line" style="font-size:15.0px" text-anchor="start">user workload monitoring enabled</text>
+<text x="682" y="558" class="node-line" style="font-size:15.0px" text-anchor="start">•</text>
+<text x="701" y="558" class="node-line" style="font-size:15.0px" text-anchor="start">Timescape metrics Service</text>
+</g>
+<g id="tenant">
+<rect x="280" y="755" width="540" height="150" rx="14" fill="#E8F2FF" stroke="#7A869A" stroke-width="1.6"/>
+<text x="296" y="784" class="node-title" style="font-size:18.0px" text-anchor="start">Each hosted tenant</text>
+<text x="297" y="810" class="node-line" style="font-size:15.0px" text-anchor="start">•</text>
+<text x="316" y="810" class="node-line" style="font-size:15.0px" text-anchor="start">guest Cilium and monitoring are site-owned</text>
+<text x="297" y="833" class="node-line" style="font-size:15.0px" text-anchor="start">•</text>
+<text x="316" y="833" class="node-line" style="font-size:15.0px" text-anchor="start">add an independent Timescape or exporter per tenant</text>
+</g>
+</g>
+<g id="connection-labels">
+<rect x="298.25" y="311.5" width="47.5" height="20.5" rx="5" fill="#FFFFFF" fill-opacity="0.97" stroke="#D8DEE8" stroke-width="0.8"/>
+<text x="322" y="330" class="edge-label" style="font-size:12.5px" text-anchor="middle">flows</text>
+<rect x="320.0" y="163.5" width="310.0" height="20.5" rx="5" fill="#FFFFFF" fill-opacity="0.97" stroke="#D8DEE8" stroke-width="0.8"/>
+<text x="475" y="182" class="edge-label" style="font-size:12.5px" text-anchor="middle">Kubernetes importer reads Cilium objects</text>
+<rect x="893.75" y="438.5" width="62.5" height="20.5" rx="5" fill="#FFFFFF" fill-opacity="0.97" stroke="#D8DEE8" stroke-width="0.8"/>
+<text x="925" y="457" class="edge-label" style="font-size:12.5px" text-anchor="middle">metrics</text>
+<rect x="473.75" y="671.5" width="152.5" height="20.5" rx="5" fill="#FFFFFF" fill-opacity="0.97" stroke="#D8DEE8" stroke-width="0.8"/>
+<text x="550" y="690" class="edge-label" style="font-size:12.5px" text-anchor="middle">separate tenant API</text>
+</g>
+<line x1="40" y1="951" x2="76" y2="951" stroke="#147D92" stroke-width="3" stroke-dasharray="12 5 3 5"/>
+<text x="86" y="956" class="legend" style="font-size:12.5px" text-anchor="start">telemetry / storage</text>
+<line x1="252.5" y1="951" x2="288.5" y2="951" stroke="#7A5AF8" stroke-width="3"/>
+<text x="298.5" y="956" class="legend" style="font-size:12.5px" text-anchor="start">API / controller contract</text>
+<line x1="510.0" y1="951" x2="546.0" y2="951" stroke="#C93756" stroke-width="3" stroke-dasharray="2 5"/>
+<text x="556.0" y="956" class="legend" style="font-size:12.5px" text-anchor="start">trust / credential boundary</text>
+</svg>

@@ -5,9 +5,9 @@ from diagram_theme import write_diagram
 
 NODES = [
     {"id": "svc", "x": 45, "y": 175, "width": 235, "height": 145, "kind": "target", "title": "Guest Service", "lines": ["type: LoadBalancer", "selects workload pods"]},
-    {"id": "pool", "x": 330, "y": 175, "width": 235, "height": 145, "kind": "runtime", "title": "Guest LB-IPAM", "lines": ["tenant Service pool", "allocates the VIP /32"]},
+    {"id": "pool", "x": 330, "y": 175, "width": 235, "height": 145, "kind": "runtime", "title": "Guest LB-IPAM", "lines": ["tenant Service pool", "allocates /32 + /128 VIP"]},
     {"id": "policy", "x": 615, "y": 175, "width": 260, "height": 145, "kind": "runtime", "title": "Cilium BGP policy", "lines": ["selects the Service", "selects peers + interfaces"]},
-    {"id": "route", "x": 925, "y": 175, "width": 270, "height": 145, "kind": "external", "title": "ACI route import", "lines": ["accept approved Service /32", "install route in tenant VRF"]},
+    {"id": "route", "x": 925, "y": 175, "width": 270, "height": 145, "kind": "external", "title": "ACI route import", "lines": ["accept Service /32 + /128", "install route in tenant VRF"]},
     {"id": "client", "x": 45, "y": 505, "width": 235, "height": 145, "kind": "external", "title": "Tenant client", "lines": ["destination: Service VIP", "receives backend reply"]},
     {"id": "aci", "x": 330, "y": 505, "width": 235, "height": 145, "kind": "external", "title": "ACI tenant / VRF", "lines": ["route to advertised VIP", "tenant return routing"]},
     {"id": "worker", "x": 615, "y": 490, "width": 260, "height": 175, "kind": "runtime", "title": "Advertising guest worker", "lines": ["Cilium owns Service VIP", "selects workload backend", "returns traffic to ACI"]},

@@ -19,6 +19,8 @@ Before a real rollout, supply appropriately sized, non-overlapping pod, Service,
 
 Bring the management CNI up using the site-qualified installation path before Layer 30. On each guest, use the matching vendor CLIFE package and reconcile the same pod and Service networks in HostedCluster, the guest Network and CiliumConfig. Inspect released CRDs for the exact MCE and Cilium pair.
 
+The [L2Bridge guide](architectures/HCP_MULTUS_DHCP.md) follows one worker through DHCP, boot and both BGP domains in detail.
+
 ## Worker to hosted API packet path
 
 From a tenant worker, resolve the hosted API A and AAAA records. The guest sends the

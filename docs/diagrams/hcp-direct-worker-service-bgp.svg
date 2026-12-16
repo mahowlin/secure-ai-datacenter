@@ -63,7 +63,7 @@
 <rect x="330" y="175" width="235" height="145" rx="14" fill="#FFF4D6" stroke="#7A869A" stroke-width="1.6"/>
 <text x="346" y="204" class="node-title" style="font-size:18.0px" text-anchor="start">Guest LB-IPAM</text>
 <text x="346" y="230" class="node-line" style="font-size:15.0px" text-anchor="start">tenant Service pool</text>
-<text x="346" y="253" class="node-line" style="font-size:15.0px" text-anchor="start">allocates the VIP /32</text>
+<text x="346" y="253" class="node-line" style="font-size:15.0px" text-anchor="start">allocates /32 + /128 VIP</text>
 </g>
 <g id="policy">
 <rect x="615" y="175" width="260" height="145" rx="14" fill="#FFF4D6" stroke="#7A869A" stroke-width="1.6"/>
@@ -74,7 +74,7 @@
 <g id="route">
 <rect x="925" y="175" width="270" height="145" rx="14" fill="#F1F3F5" stroke="#7A869A" stroke-width="1.6"/>
 <text x="941" y="204" class="node-title" style="font-size:18.0px" text-anchor="start">ACI route import</text>
-<text x="941" y="230" class="node-line" style="font-size:15.0px" text-anchor="start">accept approved Service /32</text>
+<text x="941" y="230" class="node-line" style="font-size:15.0px" text-anchor="start">accept Service /32 + /128</text>
 <text x="941" y="253" class="node-line" style="font-size:15.0px" text-anchor="start">install route in tenant VRF</text>
 </g>
 <g id="client">
