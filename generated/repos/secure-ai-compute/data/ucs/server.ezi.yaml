@@ -1,0 +1,21 @@
+example:
+  profiles:
+    server:
+    - name: example-management-mgmt-1
+      target_platform: FIAttached
+      lan_connectivity_policy: example-management-mgmt-1-lan
+      targets:
+      - name: example-management-mgmt-1
+        serial_number: EXAMPLE00001
+    - name: example-management-mgmt-2
+      target_platform: FIAttached
+      lan_connectivity_policy: example-management-mgmt-2-lan
+      targets:
+      - name: example-management-mgmt-2
+        serial_number: EXAMPLE00002
+    - name: example-management-mgmt-3
+      target_platform: FIAttached
+      lan_connectivity_policy: example-management-mgmt-3-lan
+      targets:
+      - name: example-management-mgmt-3
+        serial_number: EXAMPLE00003

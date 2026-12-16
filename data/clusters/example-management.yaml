@@ -1,0 +1,27 @@
+name: example-management
+role: hcp-management
+networkCatalogue: example-site
+managementBond:
+  name: bond0
+  members: [eth0, eth1]
+tenantBond:
+  name: bond1
+  members: [eth2, eth3]
+nodes:
+  - addressOffset: 10
+    serial: EXAMPLE00001
+    macs: ['02:00:5e:10:00:01', '02:00:5e:10:00:02']
+    rootDevice: /dev/disk/by-id/example-management-1
+  - addressOffset: 11
+    serial: EXAMPLE00002
+    macs: ['02:00:5e:10:00:03', '02:00:5e:10:00:04']
+    rootDevice: /dev/disk/by-id/example-management-2
+  - addressOffset: 12
+    serial: EXAMPLE00003
+    macs: ['02:00:5e:10:00:05', '02:00:5e:10:00:06']
+    rootDevice: /dev/disk/by-id/example-management-3
+tenants:
+  tenant-a:
+    replicas: 2
+  tenant-b:
+    replicas: 2

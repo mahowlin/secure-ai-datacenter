@@ -1,0 +1,17 @@
+apiVersion: isovalent.com/v1
+kind: IsovalentBGPAdvertisement
+metadata:
+  name: control-plane-ingress-tenant-b-advertisement
+  annotations:
+    argocd.argoproj.io/sync-wave: '2'
+  labels:
+    advertise: control-plane-ingress-tenant-b-kube-api-peering
+spec:
+  advertisements:
+  - advertisementType: Service
+    selector:
+      matchLabels:
+        gitops.example.com/control-plane-ingress: tenant-b
+    service:
+      addresses:
+      - LoadBalancerIP

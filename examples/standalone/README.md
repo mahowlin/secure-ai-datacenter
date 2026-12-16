@@ -1,13 +1,12 @@
-# Minimal standalone inputs
+# Single-node OpenShift example
 
-One synthetic three-node compact cluster, using existing resolver/schema/templates and the existing 4.19.21 / 1.19.7 stable release facts. No hosted inventory or conformance identities are required. These files are editable input examples, not executable credentials or an installed cluster.
+Use these independent, documentation-only site inputs with the Datacenter Compute renderer.
+The example uses a dual-stack management bond and three reviewed configuration files for an
+Agent-based installation.
 
-Follow [the input/render handoff](../../docs/architectures/COMPACT_BAREMETAL_INSTALL.md). Copy this input set plus the checkout's `templates/` and `schemas/` to an operator-owned working root. Change actual hardware, network and service inputs there. Keep exact release/archive metadata aligned with any optional mirroring recipe. Current limits: static IPv4, three compact hosts and two management NICs with common names. Optional integrated examples stay in the main `data/` tree.
+```bash
+python scripts/render-ocp.py --root examples/standalone --output /tmp/standalone-compute
+```
 
-The optional GitOps bootstrap selection uses the existing `gitops.namespaces`,
-`catalogSourceAliases` and `operatorSubscriptions` fields. The example selects
-the upstream `redhat-operators` catalog; change source, namespace, channel and
-approval explicitly for your site. No GitOps cluster/root is generated. For a
-connected site without a local registry, omit the optional registry/mirror
-fields, choose public trust and declare the actual upstream release repository.
-See the linked procedure for the exact input and runtime boundary.
+See the [installation procedure](../../agents/installation.md) for private credential
+enrichment and release prerequisites. The standalone role has no HostedClusters.

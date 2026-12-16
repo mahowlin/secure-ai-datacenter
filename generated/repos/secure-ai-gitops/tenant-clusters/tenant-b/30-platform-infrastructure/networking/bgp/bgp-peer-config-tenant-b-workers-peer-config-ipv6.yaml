@@ -1,0 +1,22 @@
+apiVersion: isovalent.com/v1
+kind: IsovalentBGPPeerConfig
+metadata:
+  name: tenant-b-tenant-b-workers-peer-config-ipv6
+  annotations:
+    argocd.argoproj.io/sync-wave: '20'
+spec:
+  families:
+  - afi: ipv6
+    safi: unicast
+    importPolicyRef:
+      name: tenant-b-tenant-b-workers-import-policy-ipv6
+    advertisements:
+      matchLabels:
+        advertise: tenant-b-tenant-b-workers
+  gracefulRestart:
+    enabled: true
+    restartTimeSeconds: 120
+  timers:
+    connectRetryTimeSeconds: 5
+    holdTimeSeconds: 9
+    keepAliveTimeSeconds: 3

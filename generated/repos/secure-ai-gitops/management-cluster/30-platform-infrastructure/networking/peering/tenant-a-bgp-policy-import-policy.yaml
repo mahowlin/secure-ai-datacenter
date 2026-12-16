@@ -1,0 +1,16 @@
+apiVersion: isovalent.com/v1
+kind: IsovalentBGPPolicy
+metadata:
+  name: mgmt-tenant-a-kube-api-peering-import-policy
+  annotations:
+    argocd.argoproj.io/sync-wave: '1'
+spec:
+  import:
+    statements:
+    - actions:
+        routeAction: Accept
+      conditions:
+        prefixesV4:
+          matchType: Or
+          matches:
+          - prefix: 198.51.100.0/26

@@ -1,21 +1,19 @@
-# Render the optional integrated composition
+# Integrated local render
 
-Use the requirements environment in [AGENTS](../AGENTS.md), from the Datacenter checkout root. These existing renderers consume the selected maintained inputs and write generated review artifacts locally. They do not commission hardware, apply ACI or sync a cluster.
-
-The selected integrated profile includes the optional operator inspection input.
-Complete [verified external-input preparation](mirror-operator.md#prepare-the-selected-external-operator-input)
-in this same input root before these commands. A disconnected runner imports the
-prepared cache; connected acquisition is an explicit preparation step, never a
-renderer download. The renderer-checks pipeline stages it automatically.
+Run in the Python environment from [README](../README.md). Edit the [shared site inputs](../data/README.md)
+and [release](../platform-release.yaml), and render into a fresh output directory.
 
 ```bash
-python scripts/render-aci.py
-python scripts/render-ucs.py
-python scripts/render-ocp.py
-python scripts/render-gitops.py
-python scripts/write-artifact-manifest.py
+scripts/render-all.sh /tmp/datacenter-review
+python scripts/validate-gitops-output.py --root /tmp/datacenter-review/repos/secure-ai-gitops
+python scripts/verify-artifact-manifest.py --manifest /tmp/datacenter-review/artifact-manifest.yaml \
+  --repo secure-ai-gitops --target-root /tmp/datacenter-review/repos/secure-ai-gitops --fail-on-extra
 ```
 
-Inspect each target path and verify the exact manifest against the consumer before a separately authorized import. Repeat into independent scratch outputs to compare bytes. Follow [generated-file validation](generated-artifacts.md), [Fabric staging](fabric.md) and the downstream owner procedures. Root import is consequential: the selected `workers` lifecycle Application is automated; Portworx is manual. Resolve private bootstrap/CA, controller and storage prerequisites before any runtime sync.
+The same command renders the Fabric access and tenant L3Out data, UCS and Installer data, and
+the GitOps application units. Both the semantic validation and checksum verification are offline.
+For the shipped inputs, compare the complete output to [generated/](../generated/).
 
-To change selected hosted replicas, update parent `day2GitOps.hostedClusterLifecycle.workerReplicasByCluster` (or its parent fallback), update the tenant staged-rollout checkpoints to include the intended value (for three workers, `[0, 1, 3, 5]` retains current bounds), then render and inspect `nodepool-workers.yaml`. A tenant-only replica edit is ineffective while the parent override remains.
+In the private deployment copy, import the reviewed GitOps files preserving their relative paths.
+Bind the site fabric, registry CA, credentials, CSI and controller prerequisites. Proceed one
+child at a time using [the manual sync guide](../docs/manual-sync.md).

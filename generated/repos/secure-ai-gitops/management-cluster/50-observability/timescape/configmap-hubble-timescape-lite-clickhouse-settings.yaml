@@ -1,0 +1,100 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: hubble-timescape-lite-clickhouse-settings
+  namespace: timescape
+  labels:
+    helm.sh/chart: hubble-timescape-1.18.1
+    app.kubernetes.io/name: hubble-timescape-lite
+    app.kubernetes.io/instance: hubble-timescape-lite-timescape
+    app.kubernetes.io/component: lite
+    app.kubernetes.io/part-of: hubble-timescape
+    app.kubernetes.io/version: 1.18.1
+    app.kubernetes.io/managed-by: Helm
+data:
+  clickhouse-users.xml: "<?xml version=\"1.0\"?>\n<clickhouse>\n  <users>\n    <!--\
+    \ Remove default user -->\n    <default remove=\"remove\">\n    </default>\n\n\
+    \    <timescape_lite>\n      <networks>\n        <ip>::1</ip>\n        <ip>127.0.0.1</ip>\n\
+    \      </networks>\n      <profile>timescape_lite</profile>\n      <quota>default</quota>\n\
+    \      <password></password>\n    </timescape_lite>\n  </users>\n</clickhouse>"
+  clickhouse-profiles.xml: "<?xml version=\"1.0\"?>\n<clickhouse>\n  <profiles>\n\
+    \    <timescape_lite>\n      <allow_ddl>1</allow_ddl>\n      <log_queries>1</log_queries>\n\
+    \      <prefer_global_in_and_join>1</prefer_global_in_and_join>\n      <query_profiler_cpu_time_period_ns>0</query_profiler_cpu_time_period_ns>\n\
+    \      <query_profiler_real_time_period_ns>0</query_profiler_real_time_period_ns>\n\
+    \      <readonly>0</readonly>\n      <skip_unavailable_shards>1</skip_unavailable_shards>\n\
+    \    </timescape_lite>\n    <tablemetrics>\n      <allow_ddl>0</allow_ddl>\n \
+    \     <log_queries>1</log_queries>\n      <prefer_global_in_and_join>1</prefer_global_in_and_join>\n\
+    \      <query_profiler_cpu_time_period_ns>0</query_profiler_cpu_time_period_ns>\n\
+    \      <query_profiler_real_time_period_ns>0</query_profiler_real_time_period_ns>\n\
+    \      <readonly>2</readonly>\n      <skip_unavailable_shards>1</skip_unavailable_shards>\n\
+    \    </tablemetrics>\n  </profiles>\n</clickhouse>"
+  clickhouse-settings.xml: "<?xml version=\"1.0\"?>\n<clickhouse>\n  <!-- Listen wildcard\
+    \ address to allow accepting connections from other containers and host network.\
+    \ -->\n  <listen_host>::</listen_host>\n  <listen_host>0.0.0.0</listen_host>\n\
+    \  <listen_try>1</listen_try>\n  <!-- see https://clickhouse.com/docs/en/operations/server-configuration-parameters/settings/#max-table-size-to-drop\
+    \ -->\n  <max_table_size_to_drop>0</max_table_size_to_drop>\n  <max_concurrent_queries>100</max_concurrent_queries>\n\
+    \  <max_connections>4096</max_connections>\n  <merge_tree>\n    <max_suspicious_broken_parts>500</max_suspicious_broken_parts>\n\
+    \  </merge_tree>\n  <asynchronous_insert_log replace=\"1\">\n    <ttl>event_time\
+    \ + INTERVAL 2 hour</ttl>\n  </asynchronous_insert_log>\n  <asynchronous_metric_log\
+    \ replace=\"1\">\n    <ttl>event_time + INTERVAL 2 hour</ttl>\n  </asynchronous_metric_log>\n\
+    \  <backup_log replace=\"1\">\n    <ttl>event_time + INTERVAL 1 year</ttl>\n \
+    \ </backup_log>\n  <blob_storage_log replace=\"1\">\n    <ttl>event_time + INTERVAL\
+    \ 2 hour</ttl>\n  </blob_storage_log>\n  <crash_log replace=\"1\">\n    <ttl>event_time\
+    \ + INTERVAL 1 year</ttl>\n  </crash_log>\n  <error_log replace=\"1\">\n    <ttl>event_time\
+    \ + INTERVAL 2 month</ttl>\n  </error_log>\n  <metric_log replace=\"1\">\n   \
+    \ <ttl>event_time + INTERVAL 2 hour</ttl>\n  </metric_log>\n  <opentelemetry_span_log\
+    \ replace=\"1\">\n    <ttl>fromUnixTimestamp64Micro(finish_time_us) + INTERVAL\
+    \ 2 hour</ttl>\n  </opentelemetry_span_log>\n  <part_log replace=\"1\">\n    <ttl>event_time\
+    \ + INTERVAL 2 hour</ttl>\n  </part_log>\n  <processors_profile_log replace=\"\
+    1\">\n    <ttl>event_time + INTERVAL 2 hour</ttl>\n  </processors_profile_log>\n\
+    \  <query_log replace=\"1\">\n    <ttl>event_time + INTERVAL 2 hour</ttl>\n  </query_log>\n\
+    \  <query_metric_log replace=\"1\">\n    <ttl>event_time + INTERVAL 2 hour</ttl>\n\
+    \  </query_metric_log>\n  <query_thread_log replace=\"1\">\n    <ttl>event_time\
+    \ + INTERVAL 2 hour</ttl>\n  </query_thread_log>\n  <query_views_log replace=\"\
+    1\">\n    <ttl>event_time + INTERVAL 2 hour</ttl>\n  </query_views_log>\n  <session_log\
+    \ replace=\"1\">\n    <ttl>event_time + INTERVAL 2 hour</ttl>\n  </session_log>\n\
+    \  <text_log replace=\"1\">\n    <ttl>event_time + INTERVAL 2 hour</ttl>\n  </text_log>\n\
+    \  <trace_log replace=\"1\">\n    <ttl>event_time + INTERVAL 2 hour</ttl>\n  </trace_log>\n\
+    \  <zookeeper_log replace=\"1\">\n    <ttl>event_time + INTERVAL 2 hour</ttl>\n\
+    \  </zookeeper_log>\n  <logger>\n    <console>true</console>\n    <level>information</level>\n\
+    \  </logger>\n  <prometheus>\n    <asynchronous_metrics>true</asynchronous_metrics>\n\
+    \    <endpoint>/metrics</endpoint>\n    <events>true</events>\n    <metrics>true</metrics>\n\
+    \    <port>8001</port>\n  </prometheus>\n  <postgresql_port remove=\"1\"></postgresql_port>\n\
+    \  <mysql_port remove=\"1\"></mysql_port>\n  <!-- we're always running with a\
+    \ single replica, no point in opening it -->\n  <interserver_http_port remove=\"\
+    1\"></interserver_http_port>\n  <http_handlers>\n    <rule>\n      <url>/isovalent/metrics/table</url>\n\
+    \      <methods>GET</methods>\n      <handler>\n        <type>predefined_query_handler</type>\n\
+    \        <query>\n          \n          SELECT\n            'clickhouse_system_parts_rows'\
+    \ as name,\n            sum(rows) as value,\n            map('database', database,\
+    \ 'table', table) as labels,\n            'gauge' as type,\n            'Total\
+    \ number of rows' as help\n          FROM system.parts\n          WHERE active\n\
+    \          GROUP BY\n            database,\n            table\n          ORDER\
+    \ BY\n            database,\n            table\n          \n          UNION ALL\n\
+    \          \n          SELECT\n            'clickhouse_system_parts_total_size'\
+    \ as name,\n            sum(bytes) as value,\n            map('database', database,\
+    \ 'table', table) as labels,\n            'gauge' as type,\n            'Total\
+    \ table size in bytes' as help\n          FROM system.parts\n          WHERE active\n\
+    \          GROUP BY\n            database,\n            table\n          ORDER\
+    \ BY\n            database,\n            table\n          \n          UNION ALL\n\
+    \          \n          SELECT\n            'clickhouse_system_parts_largest_size'\
+    \ as name,\n            max(bytes) as value,\n            map('database', database,\
+    \ 'table', table) as labels,\n            'gauge' as type,\n            'Size\
+    \ of the largest part in bytes' as help\n          FROM system.parts\n       \
+    \   WHERE active\n          GROUP BY\n            database,\n            table\n\
+    \          ORDER BY\n            database,\n            table\n          \n  \
+    \        UNION ALL\n          \n          SELECT\n            'clickhouse_system_parts_primary_keys_size'\
+    \ as name,\n            sum(primary_key_bytes_in_memory) as value,\n         \
+    \   map('database', database, 'table', table) as labels,\n            'gauge'\
+    \ as type,\n            'Total size of the primary keys in bytes' as help\n  \
+    \        FROM system.parts\n          WHERE active\n          GROUP BY\n     \
+    \       database,\n            table\n          ORDER BY\n            database,\n\
+    \            table\n          \n          UNION ALL\n          \n          SELECT\n\
+    \            'clickhouse_system_parts_count' as name,\n            count(*) as\
+    \ value,\n            map('database', database, 'table', table, 'state', multiIf(active,\
+    \ 'active', 'inactive')) as labels,\n            'gauge' as type,\n          \
+    \  'Total number of parts' as help\n          FROM system.parts\n          GROUP\
+    \ BY\n            database,\n            table,\n            active\n        \
+    \  ORDER BY\n            database,\n            table,\n            active\n \
+    \         \n          FORMAT Prometheus\n        </query>\n      </handler>\n\
+    \    </rule>\n    <!-- keep the default handlers such as query, play, ping -->\n\
+    \    <defaults/>\n  </http_handlers>\n</clickhouse>"

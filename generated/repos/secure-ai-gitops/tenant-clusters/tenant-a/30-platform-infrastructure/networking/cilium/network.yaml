@@ -1,0 +1,17 @@
+apiVersion: operator.openshift.io/v1
+kind: Network
+metadata:
+  name: cluster
+spec:
+  clusterNetwork:
+  - cidr: 203.0.113.64/26
+    hostPrefix: 28
+  - cidr: 2001:db8:100::/56
+    hostPrefix: 64
+  serviceNetwork:
+  - 203.0.113.128/26
+  - 2001:db8:110::/112
+  defaultNetwork:
+    type: Cilium
+  deployKubeProxy: false
+  managementState: Managed

@@ -1,0 +1,73 @@
+apiVersion: hypershift.openshift.io/v1beta1
+kind: HostedCluster
+metadata:
+  name: tenant-a
+  namespace: clusters-tenant-a
+  annotations:
+    argocd.argoproj.io/sync-wave: '10'
+spec:
+  additionalTrustBundle:
+    name: registry-ca-bundle
+  configuration:
+    operatorhub:
+      disableAllDefaultSources: true
+  dns:
+    baseDomain: example.com
+  imageContentSources:
+  - source: quay.io/openshift-release-dev/ocp-release
+    mirrors:
+    - mirror.example.com:5000/openshift/release-images
+  - source: quay.io/openshift-release-dev/ocp-v4.0-art-dev
+    mirrors:
+    - mirror.example.com:5000/openshift/release
+  - source: containers.isovalent.com
+    mirrors:
+    - mirror.example.com:5000/isovalent
+  - source: quay.io/isovalent
+    mirrors:
+    - mirror.example.com:5000/quay.io/isovalent
+  - source: registry.access.redhat.com/ubi9/nginx-124
+    mirrors:
+    - mirror.example.com:5000/redhat/ubi9/nginx-124
+  infrastructureAvailabilityPolicy: HighlyAvailable
+  networking:
+    clusterNetwork:
+    - cidr: 203.0.113.64/26
+      hostPrefix: 28
+    - cidr: 2001:db8:100::/56
+      hostPrefix: 64
+    networkType: Other
+    serviceNetwork:
+    - cidr: 203.0.113.128/26
+    - cidr: 2001:db8:110::/112
+  platform:
+    type: KubeVirt
+    kubevirt:
+      baseDomainPassthrough: false
+  pullSecret:
+    name: pull-secret
+  release:
+    image: mirror.example.com:5000/openshift/release-images:site-approved-4.22
+  services:
+  - service: APIServer
+    servicePublishingStrategy:
+      type: Route
+      route:
+        hostname: api.tenant-a.example.com
+  - service: OAuthServer
+    servicePublishingStrategy:
+      type: Route
+      route:
+        hostname: oauth.tenant-a.example.com
+  - service: Konnectivity
+    servicePublishingStrategy:
+      type: Route
+      route:
+        hostname: konnectivity.tenant-a.example.com
+  - service: Ignition
+    servicePublishingStrategy:
+      type: Route
+      route:
+        hostname: ignition.tenant-a.example.com
+  sshKey:
+    name: ssh-key

@@ -1,0 +1,24 @@
+certificate.yaml:
+  apiVersion: cert-manager.io/v1
+  kind: Certificate
+  metadata:
+    name: smoke-test-certificate
+    namespace: example-certificates
+  spec:
+    secretName: smoke-test-tls
+    issuerRef:
+      name: example-bootstrap
+      kind: Issuer
+issuer.yaml:
+  apiVersion: cert-manager.io/v1
+  kind: Issuer
+  metadata:
+    name: example-bootstrap
+    namespace: example-certificates
+  spec:
+    selfSigned: {}
+namespace.yaml:
+  apiVersion: v1
+  kind: Namespace
+  metadata:
+    name: example-certificates

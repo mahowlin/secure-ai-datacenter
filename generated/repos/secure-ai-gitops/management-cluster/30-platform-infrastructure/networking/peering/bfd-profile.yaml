@@ -1,0 +1,10 @@
+apiVersion: isovalent.com/v1alpha1
+kind: IsovalentBFDProfile
+metadata:
+  name: aci-bfd-profile
+  annotations:
+    argocd.argoproj.io/sync-wave: '1'
+spec:
+  receiveIntervalMilliseconds: 999
+  transmitIntervalMilliseconds: 999
+  detectMultiplier: 5

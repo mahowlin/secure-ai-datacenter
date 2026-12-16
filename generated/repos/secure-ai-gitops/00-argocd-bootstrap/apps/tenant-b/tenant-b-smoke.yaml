@@ -1,0 +1,14 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: tenant-b-smoke
+  namespace: openshift-gitops
+spec:
+  project: default
+  source:
+    repoURL: https://git.example.com/platform/secure-ai-gitops.git
+    targetRevision: main
+    path: tenant-clusters/tenant-b/70-user-apps/smoke
+  destination:
+    name: tenant-b
+    namespace: default

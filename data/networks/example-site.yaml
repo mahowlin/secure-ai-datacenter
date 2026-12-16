@@ -1,0 +1,49 @@
+fabric:
+  asn: 64530
+  pod: 1
+  leafIds: [101, 102]
+  routerIds: [192.0.2.56, 192.0.2.57]
+  serverPorts: [1, 2, 3]
+management:
+  vlan: 2400
+  cidrs: [192.0.2.0/26, '2001:db8:10::/64']
+  gatewayOffset: 1
+  apiOffset: 4
+  ingressOffset: 5
+  podCidrs: [192.0.2.128/26, '2001:db8:11::/56']
+  serviceCidrs: [192.0.2.192/26, '2001:db8:12::/112']
+tenants:
+  tenant-a:
+    apiLink:
+      vlan: 2401
+      cidrs: [192.0.2.64/28, '2001:db8:20:1::/64']
+      asn: 64531
+      nodeOffset: 6
+      vip: [192.0.2.81, '2001:db8:20:2::81']
+    workerLink:
+      vlan: 2402
+      cidrs: [198.51.100.0/26, '2001:db8:30:1::/64']
+      asn: 64532
+      dhcpServerOffset: 10
+      dhcpRange: [16, 47]
+      vipPool: [198.51.100.64/28, '2001:db8:30:2::/112']
+      vip: [198.51.100.65, '2001:db8:30:2::65']
+    podCidrs: [203.0.113.64/26, '2001:db8:100::/56']
+    serviceCidrs: [203.0.113.128/26, '2001:db8:110::/112']
+  tenant-b:
+    apiLink:
+      vlan: 2411
+      cidrs: [192.0.2.112/28, '2001:db8:21:1::/64']
+      asn: 64533
+      nodeOffset: 6
+      vip: [192.0.2.97, '2001:db8:21:2::81']
+    workerLink:
+      vlan: 2412
+      cidrs: [198.51.100.128/26, '2001:db8:31:1::/64']
+      asn: 64534
+      dhcpServerOffset: 10
+      dhcpRange: [16, 47]
+      vipPool: [198.51.100.192/28, '2001:db8:31:2::/112']
+      vip: [198.51.100.193, '2001:db8:31:2::65']
+    podCidrs: [203.0.113.192/26, '2001:db8:200::/56']
+    serviceCidrs: [203.0.113.0/26, '2001:db8:210::/112']

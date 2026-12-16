@@ -1,0 +1,30 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: hubble-timescape-lite-metrics
+  namespace: timescape
+  labels:
+    container: timescape
+    helm.sh/chart: hubble-timescape-1.18.1
+    app.kubernetes.io/name: hubble-timescape-lite
+    app.kubernetes.io/instance: hubble-timescape-lite-timescape
+    app.kubernetes.io/component: lite
+    app.kubernetes.io/part-of: hubble-timescape
+    app.kubernetes.io/version: 1.18.1
+    app.kubernetes.io/managed-by: Helm
+  annotations:
+    prometheus.io/scrape: 'true'
+    prometheus.io/port: '9090'
+spec:
+  ports:
+  - name: metrics
+    port: 9090
+    targetPort: metrics
+    protocol: TCP
+  type: ClusterIP
+  clusterIP: None
+  selector:
+    app.kubernetes.io/name: hubble-timescape-lite
+    app.kubernetes.io/instance: hubble-timescape-lite-timescape
+    app.kubernetes.io/component: lite
+    app.kubernetes.io/part-of: hubble-timescape

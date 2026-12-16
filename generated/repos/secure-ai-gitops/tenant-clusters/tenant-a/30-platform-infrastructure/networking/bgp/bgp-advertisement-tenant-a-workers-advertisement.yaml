@@ -1,0 +1,21 @@
+apiVersion: isovalent.com/v1
+kind: IsovalentBGPAdvertisement
+metadata:
+  name: tenant-a-workers-advertisement
+  annotations:
+    argocd.argoproj.io/sync-wave: '20'
+  labels:
+    advertise: tenant-a-tenant-a-workers
+spec:
+  advertisements:
+  - advertisementType: Service
+    selector:
+      matchLabels:
+        io.cilium/lb-pool: tenant-a-ingress
+    service:
+      addresses:
+      - LoadBalancerIP
+    attributes:
+      communities:
+        standard:
+        - 64532:100

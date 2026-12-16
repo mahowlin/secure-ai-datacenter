@@ -1,0 +1,49 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: hubble-timescape-lite-config
+  namespace: timescape
+  labels:
+    helm.sh/chart: hubble-timescape-1.18.1
+    app.kubernetes.io/name: hubble-timescape-lite
+    app.kubernetes.io/instance: hubble-timescape-lite-timescape
+    app.kubernetes.io/component: lite
+    app.kubernetes.io/part-of: hubble-timescape
+    app.kubernetes.io/version: 1.18.1
+    app.kubernetes.io/managed-by: Helm
+data:
+  config.yaml: "log-level: info\nprometheus-serve-addr: \":9090\"\npprof: true\npprof-address:\
+    \ \"localhost\"\npprof-port: \"6060\"\ngops: true\ngops-port: \"9898\"\nconnection-logs-ttl:\
+    \ 1h0m0s\nconnection-logs-hourly-rollup-age: \nconnection-logs-daily-rollup-age:\
+    \ \nflows-ttl: 1h0m0s\nk8s-ttl: 1h0m0s\nassessment-reports-ttl:  730h0m0s\nsystem-status-ttl:\
+    \  24h\nclickhouse-storage-mode: \"\"\nenable-clickhouse-server-logs: \"false\"\
+    \nlog-query-progress: \"false\"\nenable-analyzer: false\nhealth-listen-address:\
+    \ \":8083\"\nenable-ui: false\nenable-tracing: false\nlog-traces: false\nsampling:\n\
+    \  spanMatcherSampler:\n    matchers: []\notlp-enabled: false\notlp-endpoint:\
+    \ \notlp-transport: \"grpc\"\notlp-secure: \"true\"\notlp-url-path: \nserver:\n\
+    \  listen-address: :4244\n  enable-tls: false\n  enable-experimental-api: false\n\
+    \  query-cache-disabled: true\n  rbac:\n    enabled: false\ningester:\n  batch-size:\
+    \ 10000\n  list-objects-timeout: 1m\n  list-objects-max-lookback: \n  bucket-uri:\
+    \ \"\"\n  buckets: \n    []\n  bucket-pattern: \"\"\n  cluster-name: \"\"\n  enable-flows-ingestion:\
+    \ true\n  flows-pattern: \n  enable-k8s-events-ingestion: true\n  k8s-pattern:\
+    \ \n  enable-system-status-ingestion: true\n  system-status-pattern: \n  enable-connection-logs-ingestion:\
+    \ true\n  connection-logs-pattern: \n  report-interval: 1s\n  schedule-interval:\
+    \ 5m\n  delete-after-ingest: \n  max-allowed-ingest-errors: \"3\"\n  enable-push-api:\
+    \ true\n  enable-stream-api: true\n  stream-api-flush-interval: \"5s\"\n  enable-k8s-importer:\
+    \ true\n  k8s-importer-cluster-name: \"\"\n  k8s-importer-flush-interval: \"5s\"\
+    \n  k8s-importer-cilium-network-policies: \"true\"\n  k8s-importer-k8s-network-policies:\
+    \ \"true\"\n  k8s-importer-k8s-endpoints: \"false\"\n  k8s-importer-cilium-endpoints:\
+    \ \"false\"\n  k8s-importer-cilium-identities: \"true\"\n  k8s-importer-tetragon-network-policies:\
+    \ \"false\"\n  k8s-importer-cilium-nodes: \"true\"\n  k8s-importer-tetragon-nodes:\
+    \ \"false\"\n  k8s-importer-smart-switches: \"false\"\n  k8s-importer-smart-switch-network-policies:\
+    \ \"false\"\n  async-insert-disabled: \"false\"\n  async-insert-busy-timeout:\
+    \ 2s\n  async-insert-max-data-size: 104857600\n  filter-batch-size: 100\n  filter-batch-window:\
+    \ 10s\n  disable-default-ingest-patterns: false\n  disable-file-must-match-ingest-pattern:\
+    \ false\ntrimmer:\n  flows-count: \n  timeout: 60m\nanalyzer:\n  schedule-interval:\
+    \ 24h\nui:\n  http-address: \":8000\"\n  timescape-address: localhost:4244\n \
+    \ timescape-enable-tls: false\n  observability:\n    flows:\n      enabled: true\n\
+    \    connections:\n      enabled: false\n    topology:\n      enabled: false\n\
+    \    explorer:\n      enabled: false\n  network-security:\n    assessment:\n \
+    \     enabled: false\n      analyzer:\n        enabled: false\n    policies:\n\
+    \      enabled: true\n    enforcement-points:\n      enabled: false\n  health:\n\
+    \    system-status:\n      enabled: false\n  load-balancing:\n    enabled: false\n"

@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: dhcp-lease-state
+  namespace: tenant-b-dhcp
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false
+spec:
+  accessModes:
+  - ReadWriteOnce
+  volumeMode: Block
+  storageClassName: px-rwx-block-kubevirt
+  resources:
+    requests:
+      storage: 2Gi

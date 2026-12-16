@@ -1,0 +1,49 @@
+apic:
+  tenants:
+  - name: example-management
+    vrfs:
+    - name: management
+    bridge_domains:
+    - name: management
+      vrf: management
+      subnets:
+      - ip: 192.0.2.1/26
+      - ip: 2001:db8:10::1/64
+    application_profiles:
+    - name: hosts
+      endpoint_groups:
+      - name: management
+        bridge_domain: management
+        physical_domains:
+        - example-management-hosts
+        static_ports:
+        - pod_id: 1
+          node_id: 101
+          port: 1
+          vlan: 2400
+          mode: native
+        - pod_id: 1
+          node_id: 101
+          port: 2
+          vlan: 2400
+          mode: native
+        - pod_id: 1
+          node_id: 101
+          port: 3
+          vlan: 2400
+          mode: native
+        - pod_id: 1
+          node_id: 102
+          port: 1
+          vlan: 2400
+          mode: native
+        - pod_id: 1
+          node_id: 102
+          port: 2
+          vlan: 2400
+          mode: native
+        - pod_id: 1
+          node_id: 102
+          port: 3
+          vlan: 2400
+          mode: native

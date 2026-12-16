@@ -59,32 +59,32 @@
 <g id="mgmtleaf">
 <rect x="60" y="235" width="330" height="66" rx="14" fill="#E6F4FC" stroke="#7A869A" stroke-width="1.6"/>
 <text x="76" y="264" class="node-title" style="font-size:18.0px" text-anchor="start">Management attachment</text>
-<text x="76" y="290" class="node-line" style="font-size:16.0px" text-anchor="start">leaves 103 / 104 · VLAN 2101</text>
+<text x="76" y="290" class="node-line" style="font-size:16.0px" text-anchor="start">leaves 101 / 102 · VLAN 2400</text>
 </g>
 <g id="tenantleaf">
 <rect x="510" y="235" width="330" height="66" rx="14" fill="#E6F4FC" stroke="#7A869A" stroke-width="1.6"/>
 <text x="526" y="264" class="node-title" style="font-size:18.0px" text-anchor="start">Tenant routing</text>
-<text x="526" y="290" class="node-line" style="font-size:16.0px" text-anchor="start">leaves 101 / 102 · AS 64512</text>
+<text x="526" y="290" class="node-line" style="font-size:16.0px" text-anchor="start">leaves 101 / 102 · AS 64530</text>
 </g>
 <g id="mgtbond">
 <rect x="60" y="405" width="330" height="66" rx="14" fill="#E6F4FC" stroke="#7A869A" stroke-width="1.6"/>
 <text x="76" y="434" class="node-title" style="font-size:18.0px" text-anchor="start">bond0</text>
-<text x="76" y="460" class="node-line" style="font-size:16.0px" text-anchor="start">eth0 + eth1 · 198.18.1.0/24</text>
+<text x="76" y="460" class="node-line" style="font-size:16.0px" text-anchor="start">eth0 + eth1 · 192.0.2.0/26 · dual stack</text>
 </g>
 <g id="trunk">
 <rect x="510" y="405" width="330" height="66" rx="14" fill="#E6F4FC" stroke="#7A869A" stroke-width="1.6"/>
 <text x="526" y="434" class="node-title" style="font-size:18.0px" text-anchor="start">bond1 · eth2 + eth3</text>
-<text x="526" y="460" class="node-line" style="font-size:16.0px" text-anchor="start">bond1.2113 · node BGP addresses</text>
+<text x="526" y="460" class="node-line" style="font-size:16.0px" text-anchor="start">bond1.2401 · node BGP addresses</text>
 </g>
 <g id="api">
 <rect x="60" y="580" width="330" height="66" rx="14" fill="#FFF0EF" stroke="#7A869A" stroke-width="1.6"/>
 <text x="76" y="609" class="node-title" style="font-size:16.6px" text-anchor="start">Management API / core services</text>
-<text x="76" y="635" class="node-line" style="font-size:16.0px" text-anchor="start">default gateway 198.18.1.1</text>
+<text x="76" y="635" class="node-line" style="font-size:16.0px" text-anchor="start">default gateway 192.0.2.1 / 2001:db8:10::1</text>
 </g>
 <g id="cp">
 <rect x="510" y="580" width="330" height="66" rx="14" fill="#E6F4FC" stroke="#7A869A" stroke-width="1.6"/>
 <text x="526" y="609" class="node-title" style="font-size:18.0px" text-anchor="start">Management Cilium BGP</text>
-<text x="526" y="635" class="node-line" style="font-size:16.0px" text-anchor="start">AS 64713 · HCP router VIPs</text>
+<text x="526" y="635" class="node-line" style="font-size:16.0px" text-anchor="start">AS 64531 · HCP router VIPs</text>
 </g>
 <g id="hcp-pods">
 <rect x="60" y="755" width="330" height="66" rx="14" fill="#FFF0EF" stroke="#7A869A" stroke-width="1.6"/>
@@ -94,7 +94,7 @@
 <g id="vm">
 <rect x="510" y="755" width="330" height="66" rx="14" fill="#FFF0EF" stroke="#7A869A" stroke-width="1.6"/>
 <text x="526" y="784" class="node-title" style="font-size:18.0px" text-anchor="start">Guest OpenShift workers</text>
-<text x="526" y="810" class="node-line" style="font-size:16.0px" text-anchor="start">bridge VLAN 2114 · AS 64714</text>
+<text x="526" y="810" class="node-line" style="font-size:16.0px" text-anchor="start">bridge VLAN 2402 · AS 64532</text>
 </g>
 </g>
 <g id="connection-labels">
@@ -105,7 +105,7 @@
 <rect x="268.75" y="326.5" width="122.5" height="20.5" rx="5" fill="#FFFFFF" fill-opacity="0.97" stroke="#D8DEE8" stroke-width="0.8"/>
 <text x="330" y="345" class="edge-label" style="font-size:12.5px" text-anchor="middle">untagged access</text>
 <rect x="610.0" y="341.5" width="130.0" height="20.5" rx="5" fill="#FFFFFF" fill-opacity="0.97" stroke="#D8DEE8" stroke-width="0.8"/>
-<text x="675" y="360" class="edge-label" style="font-size:12.5px" text-anchor="middle">VLAN 2113 · eBGP</text>
+<text x="675" y="360" class="edge-label" style="font-size:12.5px" text-anchor="middle">VLAN 2401 · eBGP</text>
 <rect x="122.5" y="511.5" width="205.0" height="20.5" rx="5" fill="#FFFFFF" fill-opacity="0.97" stroke="#D8DEE8" stroke-width="0.8"/>
 <text x="225" y="530" class="edge-label" style="font-size:12.5px" text-anchor="middle">bootstrap / service access</text>
 <rect x="606.25" y="511.5" width="137.5" height="20.5" rx="5" fill="#FFFFFF" fill-opacity="0.97" stroke="#D8DEE8" stroke-width="0.8"/>
@@ -115,6 +115,6 @@
 <rect x="366.25" y="686.5" width="167.5" height="20.5" rx="5" fill="#FFFFFF" fill-opacity="0.97" stroke="#D8DEE8" stroke-width="0.8"/>
 <text x="450" y="705" class="edge-label" style="font-size:12.5px" text-anchor="middle">router Service → pods</text>
 <rect x="626.25" y="686.5" width="227.5" height="20.5" rx="5" fill="#FFFFFF" fill-opacity="0.97" stroke="#D8DEE8" stroke-width="0.8"/>
-<text x="740" y="705" class="edge-label" style="font-size:12.5px" text-anchor="middle">VLAN 2114 · direct guest eBGP</text>
+<text x="740" y="705" class="edge-label" style="font-size:12.5px" text-anchor="middle">VLAN 2402 · direct guest eBGP</text>
 </g>
 <line x1="40" y1="880" x2="74" y2="880" stroke="#00875A" stroke-width="3" stroke-dasharray="10 6"/><text x="84" y="885" font-size="14" fill="#344563">network protocol / transport</text><line x1="470" y1="880" x2="504" y2="880" stroke="#7A5AF8" stroke-width="3"/><text x="514" y="885" font-size="14" fill="#344563">API / controller contract</text></svg>

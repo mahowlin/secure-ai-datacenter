@@ -1,0 +1,26 @@
+apiVersion: config.openshift.io/v1
+kind: ImageDigestMirrorSet
+metadata:
+  name: platform-mirrors
+spec:
+  imageDigestMirrors:
+  - source: quay.io/openshift-release-dev/ocp-release
+    mirrors:
+    - mirror.example.com:5000/openshift/release-images
+    mirrorSourcePolicy: NeverContactSource
+  - source: quay.io/openshift-release-dev/ocp-v4.0-art-dev
+    mirrors:
+    - mirror.example.com:5000/openshift/release
+    mirrorSourcePolicy: NeverContactSource
+  - source: containers.isovalent.com
+    mirrors:
+    - mirror.example.com:5000/isovalent
+    mirrorSourcePolicy: NeverContactSource
+  - source: quay.io/isovalent
+    mirrors:
+    - mirror.example.com:5000/quay.io/isovalent
+    mirrorSourcePolicy: NeverContactSource
+  - source: registry.access.redhat.com/ubi9/nginx-124
+    mirrors:
+    - mirror.example.com:5000/redhat/ubi9/nginx-124
+    mirrorSourcePolicy: NeverContactSource

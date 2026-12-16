@@ -1,15 +1,10 @@
-# Validation notes
+# Validation
 
-These notes say what you should observe if you build a cluster from the example. The automated check is `tests/`.
+Local tests load real input YAML, run all four CLI renderers, check the exact field changes and
+assert that malformed wiring, altered replicas and conflicting VLANs fail. Local checks also
+verify the complete artifact inventory, staged source and manual bootstrap assembly.
 
-| Note | What it covers |
-|---|---|
-| [Multus worker scenarios](multus-worker-scenarios.md) | What to test on `example-multus-a`, including DHCP address ownership, and what to observe. |
-| [Shared storage](portworx-shared-storage.md) | Why hosted workers need shared ReadWriteMany block disks, and what to check. |
-| [Direct-worker scaling](tenant-cluster-scaling.md) | How to size the Multus composition when hosted workers peer with the tenant fabric. |
-
-From the repository root:
-
-```bash
-python3 -m unittest discover -s tests
-```
+Runtime acceptance requires qualified vendor releases, approved Fabric and Compute plans, and
+the intended management and guest clusters. Check [Multus and BGP paths](multus-worker-scenarios.md),
+[storage](portworx-shared-storage.md) and [tenant scaling](tenant-cluster-scaling.md) before advancing
+each applicable [manual sync step](../manual-sync.md).

@@ -1,0 +1,120 @@
+namespace-multicluster-engine.yaml:
+  apiVersion: v1
+  kind: Namespace
+  metadata:
+    annotations:
+      argocd.argoproj.io/sync-wave: '-5'
+    labels:
+      app.kubernetes.io/name: multicluster-engine
+    name: multicluster-engine
+namespace-openshift-cnv.yaml:
+  apiVersion: v1
+  kind: Namespace
+  metadata:
+    annotations:
+      argocd.argoproj.io/sync-wave: '-5'
+    labels:
+      app.kubernetes.io/name: openshift-virtualization
+    name: openshift-cnv
+namespace-openshift-nmstate.yaml:
+  apiVersion: v1
+  kind: Namespace
+  metadata:
+    annotations:
+      argocd.argoproj.io/sync-wave: '-5'
+    labels:
+      app.kubernetes.io/name: kubernetes-nmstate
+    name: openshift-nmstate
+operatorgroup-kubernetes-nmstate.yaml:
+  apiVersion: operators.coreos.com/v1
+  kind: OperatorGroup
+  metadata:
+    annotations:
+      argocd.argoproj.io/sync-wave: '-4'
+    name: kubernetes-nmstate
+    namespace: openshift-nmstate
+  spec:
+    targetNamespaces:
+    - openshift-nmstate
+    upgradeStrategy: Default
+operatorgroup-kubevirt-hyperconverged.yaml:
+  apiVersion: operators.coreos.com/v1
+  kind: OperatorGroup
+  metadata:
+    annotations:
+      argocd.argoproj.io/sync-wave: '-4'
+    name: kubevirt-hyperconverged
+    namespace: openshift-cnv
+  spec:
+    targetNamespaces:
+    - openshift-cnv
+    upgradeStrategy: Default
+operatorgroup-multicluster-engine.yaml:
+  apiVersion: operators.coreos.com/v1
+  kind: OperatorGroup
+  metadata:
+    annotations:
+      argocd.argoproj.io/sync-wave: '-4'
+    name: multicluster-engine
+    namespace: multicluster-engine
+  spec:
+    targetNamespaces:
+    - multicluster-engine
+    upgradeStrategy: Default
+subscription-kubernetes-nmstate-operator.yaml:
+  apiVersion: operators.coreos.com/v1alpha1
+  kind: Subscription
+  metadata:
+    annotations:
+      argocd.argoproj.io/sync-wave: '-3'
+    name: kubernetes-nmstate-operator
+    namespace: openshift-nmstate
+  spec:
+    channel: stable
+    installPlanApproval: Manual
+    name: kubernetes-nmstate-operator
+    source: redhat-operators-local
+    sourceNamespace: openshift-marketplace
+subscription-kubevirt-hyperconverged.yaml:
+  apiVersion: operators.coreos.com/v1alpha1
+  kind: Subscription
+  metadata:
+    annotations:
+      argocd.argoproj.io/sync-wave: '-3'
+    name: kubevirt-hyperconverged
+    namespace: openshift-cnv
+  spec:
+    channel: stable
+    installPlanApproval: Manual
+    name: kubevirt-hyperconverged
+    source: redhat-operators-local
+    sourceNamespace: openshift-marketplace
+subscription-multicluster-engine.yaml:
+  apiVersion: operators.coreos.com/v1alpha1
+  kind: Subscription
+  metadata:
+    annotations:
+      argocd.argoproj.io/sync-wave: '-3'
+    name: multicluster-engine
+    namespace: multicluster-engine
+  spec:
+    channel: stable-2.17
+    installPlanApproval: Manual
+    name: multicluster-engine
+    source: redhat-operators-local
+    sourceNamespace: openshift-marketplace
+subscription-openshift-gitops-operator.yaml:
+  apiVersion: operators.coreos.com/v1alpha1
+  kind: Subscription
+  metadata:
+    annotations:
+      argocd.argoproj.io/sync-options: Prune=false
+      argocd.argoproj.io/sync-wave: '-3'
+    name: openshift-gitops-operator
+    namespace: openshift-operators
+  spec:
+    channel: gitops-1.22
+    installPlanApproval: Manual
+    name: openshift-gitops-operator
+    source: redhat-operators-local
+    sourceNamespace: openshift-marketplace

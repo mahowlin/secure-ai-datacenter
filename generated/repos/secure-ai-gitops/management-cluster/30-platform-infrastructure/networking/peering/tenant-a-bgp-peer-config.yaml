@@ -1,0 +1,25 @@
+apiVersion: isovalent.com/v1
+kind: IsovalentBGPPeerConfig
+metadata:
+  name: mgmt-tenant-a-kube-api-peering-peer-config
+  annotations:
+    argocd.argoproj.io/sync-wave: '1'
+spec:
+  families:
+  - afi: ipv4
+    safi: unicast
+    importPolicyRef:
+      name: mgmt-tenant-a-kube-api-peering-import-policy
+    advertisements:
+      matchLabels:
+        advertise: control-plane-ingress-tenant-a-kube-api-peering
+  gracefulRestart:
+    enabled: true
+    restartTimeSeconds: 120
+  timers:
+    connectRetryTimeSeconds: 5
+    holdTimeSeconds: 9
+    keepAliveTimeSeconds: 3
+  bfdProfileRef: aci-bfd-profile
+  transport:
+    sourceInterface: bond1.2401

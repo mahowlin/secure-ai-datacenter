@@ -1,0 +1,14 @@
+fabric:
+  asn: 64530
+  pod: 1
+  leafIds: [101, 102]
+  routerIds: [192.0.2.56, 192.0.2.57]
+  serverPorts: [1, 2, 3]
+management:
+  vlan: 2400
+  cidrs: [192.0.2.0/26, '2001:db8:10::/64']
+  gatewayOffset: 1
+  apiOffset: 4
+  ingressOffset: 5
+  podCidrs: [192.0.2.128/26, '2001:db8:11::/56']
+  serviceCidrs: [192.0.2.192/26, '2001:db8:12::/112']

@@ -1,0 +1,14 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: tenant-b-cilium
+  namespace: openshift-gitops
+spec:
+  project: default
+  source:
+    repoURL: https://git.example.com/platform/secure-ai-gitops.git
+    targetRevision: main
+    path: tenant-clusters/tenant-b/30-platform-infrastructure/networking/cilium
+  destination:
+    name: tenant-b
+    namespace: default

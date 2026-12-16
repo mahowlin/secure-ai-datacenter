@@ -1,0 +1,975 @@
+clusterrole-clife-ciliumconfig-admin-role.yaml:
+  apiVersion: rbac.authorization.k8s.io/v1
+  kind: ClusterRole
+  metadata:
+    labels:
+      app.kubernetes.io/managed-by: kustomize
+      app.kubernetes.io/name: clife
+    name: clife-ciliumconfig-admin-role
+  rules:
+  - apiGroups:
+    - cilium.io
+    resources:
+    - ciliumconfigs
+    verbs:
+    - '*'
+  - apiGroups:
+    - cilium.io
+    resources:
+    - ciliumconfigs/status
+    verbs:
+    - get
+clusterrole-clife-ciliumconfig-editor-role.yaml:
+  apiVersion: rbac.authorization.k8s.io/v1
+  kind: ClusterRole
+  metadata:
+    labels:
+      app.kubernetes.io/managed-by: kustomize
+      app.kubernetes.io/name: clife
+    name: clife-ciliumconfig-editor-role
+  rules:
+  - apiGroups:
+    - cilium.io
+    resources:
+    - ciliumconfigs
+    verbs:
+    - create
+    - delete
+    - get
+    - list
+    - patch
+    - update
+    - watch
+  - apiGroups:
+    - cilium.io
+    resources:
+    - ciliumconfigs/status
+    verbs:
+    - get
+clusterrole-clife-ciliumconfig-viewer-role.yaml:
+  apiVersion: rbac.authorization.k8s.io/v1
+  kind: ClusterRole
+  metadata:
+    labels:
+      app.kubernetes.io/managed-by: kustomize
+      app.kubernetes.io/name: clife
+    name: clife-ciliumconfig-viewer-role
+  rules:
+  - apiGroups:
+    - cilium.io
+    resources:
+    - ciliumconfigs
+    verbs:
+    - get
+    - list
+    - watch
+  - apiGroups:
+    - cilium.io
+    resources:
+    - ciliumconfigs/status
+    verbs:
+    - get
+clusterrole-clife-manager-role.yaml:
+  apiVersion: rbac.authorization.k8s.io/v1
+  kind: ClusterRole
+  metadata:
+    name: clife-manager-role
+  rules:
+  - apiGroups:
+    - ''
+    resources:
+    - configmaps
+    - endpoints
+    - namespaces
+    - persistentvolumeclaims
+    - resourcequotas
+    - secrets
+    - serviceaccounts
+    - services
+    verbs:
+    - create
+    - delete
+    - get
+    - list
+    - patch
+    - update
+    - watch
+  - apiGroups:
+    - admissionregistration.k8s.io
+    resources:
+    - mutatingwebhookconfigurations
+    - validatingadmissionpolicies
+    - validatingadmissionpolicybindings
+    - validatingwebhookconfigurations
+    verbs:
+    - create
+    - delete
+    - get
+    - list
+    - patch
+    - update
+    - watch
+  - apiGroups:
+    - apps
+    resources:
+    - daemonsets
+    - deployments
+    - statefulsets
+    verbs:
+    - create
+    - delete
+    - get
+    - list
+    - patch
+    - update
+    - watch
+  - apiGroups:
+    - batch
+    resources:
+    - cronjobs
+    - jobs
+    verbs:
+    - create
+    - delete
+    - get
+    - list
+    - patch
+    - update
+    - watch
+  - apiGroups:
+    - cert-manager.io
+    resources:
+    - certificates
+    verbs:
+    - create
+    - delete
+    - get
+    - list
+    - patch
+    - update
+    - watch
+  - apiGroups:
+    - cilium.io
+    resources:
+    - ciliumconfigs
+    verbs:
+    - create
+    - delete
+    - get
+    - list
+    - patch
+    - update
+    - watch
+  - apiGroups:
+    - cilium.io
+    resources:
+    - ciliumconfigs/finalizers
+    verbs:
+    - update
+  - apiGroups:
+    - cilium.io
+    resources:
+    - ciliumconfigs/status
+    verbs:
+    - get
+    - patch
+    - update
+  - apiGroups:
+    - gateway.networking.k8s.io
+    resources:
+    - gatewayclasses
+    - httproutes
+    verbs:
+    - create
+    - delete
+    - get
+    - list
+    - patch
+    - update
+    - watch
+  - apiGroups:
+    - isovalent.com
+    resources:
+    - registrycredentials
+    verbs:
+    - create
+    - delete
+    - get
+    - list
+    - patch
+    - update
+    - watch
+  - apiGroups:
+    - isovalent.com
+    resources:
+    - registrycredentials/finalizers
+    verbs:
+    - update
+  - apiGroups:
+    - isovalent.com
+    resources:
+    - registrycredentials/status
+    verbs:
+    - get
+    - patch
+    - update
+  - apiGroups:
+    - monitoring.coreos.com
+    resources:
+    - servicemonitors
+    verbs:
+    - create
+    - delete
+    - get
+    - list
+    - patch
+    - update
+    - watch
+  - apiGroups:
+    - networking.k8s.io
+    resources:
+    - ingressclasses
+    - ingresses
+    verbs:
+    - create
+    - delete
+    - get
+    - list
+    - patch
+    - update
+    - watch
+  - apiGroups:
+    - policy
+    resources:
+    - poddisruptionbudgets
+    verbs:
+    - create
+    - delete
+    - get
+    - list
+    - patch
+    - update
+    - watch
+  - apiGroups:
+    - rbac.authorization.k8s.io
+    resources:
+    - clusterrolebindings
+    - rolebindings
+    verbs:
+    - create
+    - delete
+    - get
+    - list
+    - patch
+    - update
+    - watch
+  - apiGroups:
+    - rbac.authorization.k8s.io
+    resources:
+    - clusterroles
+    - roles
+    verbs:
+    - bind
+    - create
+    - delete
+    - escalate
+    - get
+    - list
+    - patch
+    - update
+    - watch
+  - apiGroups:
+    - security.openshift.io
+    resourceNames:
+    - hostnetwork-v2
+    resources:
+    - securitycontextconstraints
+    verbs:
+    - use
+clusterrole-clife-metrics-auth-role.yaml:
+  apiVersion: rbac.authorization.k8s.io/v1
+  kind: ClusterRole
+  metadata:
+    labels:
+      app.kubernetes.io/managed-by: kustomize
+      app.kubernetes.io/name: clife
+    name: clife-metrics-auth-role
+  rules:
+  - apiGroups:
+    - authentication.k8s.io
+    resources:
+    - tokenreviews
+    verbs:
+    - create
+  - apiGroups:
+    - authorization.k8s.io
+    resources:
+    - subjectaccessreviews
+    verbs:
+    - create
+clusterrole-clife-metrics-reader.yaml:
+  apiVersion: rbac.authorization.k8s.io/v1
+  kind: ClusterRole
+  metadata:
+    labels:
+      app.kubernetes.io/managed-by: kustomize
+      app.kubernetes.io/name: clife
+    name: clife-metrics-reader
+  rules:
+  - nonResourceURLs:
+    - /metrics
+    verbs:
+    - get
+clusterrolebinding-clife-manager-rolebinding.yaml:
+  apiVersion: rbac.authorization.k8s.io/v1
+  kind: ClusterRoleBinding
+  metadata:
+    labels:
+      app.kubernetes.io/managed-by: kustomize
+      app.kubernetes.io/name: clife
+    name: clife-manager-rolebinding
+  roleRef:
+    apiGroup: rbac.authorization.k8s.io
+    kind: ClusterRole
+    name: clife-manager-role
+  subjects:
+  - kind: ServiceAccount
+    name: clife-controller-manager
+    namespace: cilium
+clusterrolebinding-clife-metrics-auth-rolebinding.yaml:
+  apiVersion: rbac.authorization.k8s.io/v1
+  kind: ClusterRoleBinding
+  metadata:
+    labels:
+      app.kubernetes.io/managed-by: kustomize
+      app.kubernetes.io/name: clife
+    name: clife-metrics-auth-rolebinding
+  roleRef:
+    apiGroup: rbac.authorization.k8s.io
+    kind: ClusterRole
+    name: clife-metrics-auth-role
+  subjects:
+  - kind: ServiceAccount
+    name: clife-controller-manager
+    namespace: cilium
+crd-ciliumconfigs.cilium.io.yaml:
+  apiVersion: apiextensions.k8s.io/v1
+  kind: CustomResourceDefinition
+  metadata:
+    annotations:
+      controller-gen.kubebuilder.io/version: v0.20.1
+      argocd.argoproj.io/sync-wave: '-10'
+    name: ciliumconfigs.cilium.io
+  spec:
+    group: cilium.io
+    names:
+      categories:
+      - all
+      - cilium
+      kind: CiliumConfig
+      listKind: CiliumConfigList
+      plural: ciliumconfigs
+      shortNames:
+      - cconf
+      - cconfs
+      singular: ciliumconfig
+    scope: Cluster
+    versions:
+    - name: v1alpha1
+      schema:
+        openAPIV3Schema:
+          description: CiliumConfig defines the configuration of Isovalent Networking
+            for Kubernetes and all its components
+          properties:
+            apiVersion:
+              description: 'APIVersion defines the versioned schema of this representation
+                of an object.
+
+                Servers should convert recognized schemas to the latest internal value,
+                and
+
+                may reject unrecognized values.
+
+                More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources'
+              type: string
+            kind:
+              description: 'Kind is a string value representing the REST resource
+                this object represents.
+
+                Servers may infer this from the endpoint the client submits requests
+                to.
+
+                Cannot be updated.
+
+                In CamelCase.
+
+                More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds'
+              type: string
+            metadata:
+              type: object
+            spec:
+              description: CiliumConfigSpec defines the desired state of CiliumConfig
+              type: object
+              x-kubernetes-preserve-unknown-fields: true
+            status:
+              description: CiliumConfigStatus defines the observed state of CiliumConfig
+              properties:
+                conditions:
+                  description: Conditions provides details on the state of the component
+                  items:
+                    description: Condition contains details for one aspect of the
+                      current state of this API Resource.
+                    properties:
+                      lastTransitionTime:
+                        description: 'lastTransitionTime is the last time the condition
+                          transitioned from one status to another.
+
+                          This should be when the underlying condition changed.  If
+                          that is not known, then using the time when the API field
+                          changed is acceptable.'
+                        format: date-time
+                        type: string
+                      message:
+                        description: 'message is a human readable message indicating
+                          details about the transition.
+
+                          This may be an empty string.'
+                        maxLength: 32768
+                        type: string
+                      observedGeneration:
+                        description: 'observedGeneration represents the .metadata.generation
+                          that the condition was set based upon.
+
+                          For instance, if .metadata.generation is currently 12, but
+                          the .status.conditions[x].observedGeneration is 9, the condition
+                          is out of date
+
+                          with respect to the current state of the instance.'
+                        format: int64
+                        minimum: 0
+                        type: integer
+                      reason:
+                        description: 'reason contains a programmatic identifier indicating
+                          the reason for the condition''s last transition.
+
+                          Producers of specific condition types may define expected
+                          values and meanings for this field,
+
+                          and whether the values are considered a guaranteed API.
+
+                          The value should be a CamelCase string.
+
+                          This field may not be empty.'
+                        maxLength: 1024
+                        minLength: 1
+                        pattern: ^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$
+                        type: string
+                      status:
+                        description: status of the condition, one of True, False,
+                          Unknown.
+                        enum:
+                        - 'True'
+                        - 'False'
+                        - Unknown
+                        type: string
+                      type:
+                        description: type of condition in CamelCase or in foo.example.com/CamelCase.
+                        maxLength: 316
+                        pattern: ^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$
+                        type: string
+                    required:
+                    - lastTransitionTime
+                    - message
+                    - reason
+                    - status
+                    - type
+                    type: object
+                  type: array
+                  x-kubernetes-list-type: atomic
+              type: object
+          type: object
+      served: true
+      storage: true
+      subresources:
+        status: {}
+crd-registrycredentials.isovalent.com.yaml:
+  apiVersion: apiextensions.k8s.io/v1
+  kind: CustomResourceDefinition
+  metadata:
+    annotations:
+      controller-gen.kubebuilder.io/version: v0.20.1
+      argocd.argoproj.io/sync-wave: '-10'
+    name: registrycredentials.isovalent.com
+  spec:
+    group: isovalent.com
+    names:
+      categories:
+      - isovalent
+      - cilium
+      kind: RegistryCredential
+      listKind: RegistryCredentialList
+      plural: registrycredentials
+      shortNames:
+      - regcred
+      - regcreds
+      singular: registrycredential
+    scope: Cluster
+    versions:
+    - name: v1alpha1
+      schema:
+        openAPIV3Schema:
+          description: 'RegistryCredential manages authentication tokens for a private
+            container registry, rotating them before they expire,
+
+            and distributes the resulting pull secret to the operator''s own namespace
+            and to any namespaces
+
+            listed in spec.targetNamespaces.'
+          properties:
+            apiVersion:
+              description: 'APIVersion defines the versioned schema of this representation
+                of an object.
+
+                Servers should convert recognized schemas to the latest internal value,
+                and
+
+                may reject unrecognized values.
+
+                More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources'
+              type: string
+            kind:
+              description: 'Kind is a string value representing the REST resource
+                this object represents.
+
+                Servers may infer this from the endpoint the client submits requests
+                to.
+
+                Cannot be updated.
+
+                In CamelCase.
+
+                More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds'
+              type: string
+            metadata:
+              type: object
+            spec:
+              description: 'RegistryCredentialSpec defines the desired state, i.e.
+                the information for
+
+                generating the pull secret and the timing for the token rotation.'
+              properties:
+                additionalServers:
+                  description: 'AdditionalServers lists extra registry hostnames to
+                    include in the dockerconfigjson
+
+                    with the same access token alongside the primary Server.
+
+                    When omitted the defaults ["charts.isovalent.com", "containers.isovalent.com"]
+                    are used.
+
+                    Set to an empty list to include only the primary Server.'
+                  items:
+                    type: string
+                  nullable: true
+                  type: array
+                credentialSecretRef:
+                  description: 'CredentialSecretRef references a secret in the operator
+                    namespace containing
+
+                    the long-lived identity token used for the initial access token
+                    grant (key: identityToken).
+
+                    It is only needed for bootstrapping: once an access and refresh
+                    token have been obtained
+
+                    and persisted, this field is no longer read and the secret it
+                    points to may be removed.
+
+                    It may also be omitted entirely if the refresh token secret is
+                    pre-populated by other means.'
+                  properties:
+                    name:
+                      default: ''
+                      description: 'Name of the referent.
+
+                        This field is effectively required, but due to backwards compatibility
+                        is
+
+                        allowed to be empty. Instances of this type with an empty
+                        value here are
+
+                        almost certainly wrong.
+
+                        More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names'
+                      type: string
+                  type: object
+                  x-kubernetes-map-type: atomic
+                description:
+                  description: 'Description is a human-readable label for the access
+                    token in the registry.
+
+                    Defaults to "Managed by the CLife operator for Kubernetes".'
+                  type: string
+                rotationThresholdDays:
+                  default: 60
+                  description: 'RotationThresholdDays controls how old the active
+                    token may be before the
+
+                    operator rotates it. Defaults to 60 days.'
+                  format: int32
+                  minimum: 1
+                  type: integer
+                server:
+                  default: registry.isovalent.com
+                  description: Server is the registry server hostname.
+                  type: string
+                targetNamespaces:
+                  description: 'TargetNamespaces lists additional namespaces, beyond
+                    the operator''s own namespace,
+
+                    into which the pull secret is distributed. Only namespaces explicitly
+                    listed here
+
+                    (plus the operator''s own namespace) ever receive the secret.'
+                  items:
+                    pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?$
+                    type: string
+                  maxItems: 64
+                  type: array
+                  x-kubernetes-list-type: set
+              type: object
+            status:
+              description: RegistryCredentialStatus records the observed state of
+                the pull secret generation and rotation.
+              properties:
+                conditions:
+                  description: Conditions provides details on the state of the credential.
+                  items:
+                    description: Condition contains details for one aspect of the
+                      current state of this API Resource.
+                    properties:
+                      lastTransitionTime:
+                        description: 'lastTransitionTime is the last time the condition
+                          transitioned from one status to another.
+
+                          This should be when the underlying condition changed.  If
+                          that is not known, then using the time when the API field
+                          changed is acceptable.'
+                        format: date-time
+                        type: string
+                      message:
+                        description: 'message is a human readable message indicating
+                          details about the transition.
+
+                          This may be an empty string.'
+                        maxLength: 32768
+                        type: string
+                      observedGeneration:
+                        description: 'observedGeneration represents the .metadata.generation
+                          that the condition was set based upon.
+
+                          For instance, if .metadata.generation is currently 12, but
+                          the .status.conditions[x].observedGeneration is 9, the condition
+                          is out of date
+
+                          with respect to the current state of the instance.'
+                        format: int64
+                        minimum: 0
+                        type: integer
+                      reason:
+                        description: 'reason contains a programmatic identifier indicating
+                          the reason for the condition''s last transition.
+
+                          Producers of specific condition types may define expected
+                          values and meanings for this field,
+
+                          and whether the values are considered a guaranteed API.
+
+                          The value should be a CamelCase string.
+
+                          This field may not be empty.'
+                        maxLength: 1024
+                        minLength: 1
+                        pattern: ^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$
+                        type: string
+                      status:
+                        description: status of the condition, one of True, False,
+                          Unknown.
+                        enum:
+                        - 'True'
+                        - 'False'
+                        - Unknown
+                        type: string
+                      type:
+                        description: type of condition in CamelCase or in foo.example.com/CamelCase.
+                        maxLength: 316
+                        pattern: ^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$
+                        type: string
+                    required:
+                    - lastTransitionTime
+                    - message
+                    - reason
+                    - status
+                    - type
+                    type: object
+                  type: array
+                  x-kubernetes-list-type: atomic
+                tokenId:
+                  description: 'TokenID is the identifier used for the active access
+                    token in the registry.
+
+                    Set by the controller on the initial grant; stable across refreshes.'
+                  type: string
+                tokenIssuedAt:
+                  description: TokenIssuedAt is the time the current active token
+                    was obtained.
+                  format: date-time
+                  type: string
+                username:
+                  description: 'Username is the username associated with the active
+                    access token,
+
+                    used as the username in the dockerconfigjson auth field.'
+                  type: string
+              type: object
+          type: object
+          x-kubernetes-validations:
+          - message: RegistryCredential is a singleton and must be named 'config'
+            rule: self.metadata.name == 'config'
+      served: true
+      storage: true
+      subresources:
+        status: {}
+deployment-clife-controller-manager.yaml:
+  apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    labels:
+      app.kubernetes.io/managed-by: kustomize
+      app.kubernetes.io/name: clife
+      control-plane: controller-manager
+    name: clife-controller-manager
+    namespace: cilium
+  spec:
+    replicas: 1
+    selector:
+      matchLabels:
+        control-plane: controller-manager
+    strategy:
+      type: Recreate
+    template:
+      metadata:
+        annotations:
+          kubectl.kubernetes.io/default-container: manager
+        labels:
+          control-plane: controller-manager
+      spec:
+        affinity:
+          nodeAffinity:
+            requiredDuringSchedulingIgnoredDuringExecution:
+              nodeSelectorTerms:
+              - matchExpressions:
+                - key: kubernetes.io/arch
+                  operator: In
+                  values:
+                  - amd64
+                  - arm64
+                - key: kubernetes.io/os
+                  operator: In
+                  values:
+                  - linux
+        containers:
+        - args:
+          - --health-probe-bind-address=:49081
+          - --metrics-bind-address=:18443
+          - --leader-elect
+          command:
+          - /clife-manager
+          env:
+          - name: NAMESPACE
+            valueFrom:
+              fieldRef:
+                fieldPath: metadata.namespace
+          - name: KUBERNETES_SERVICE_PORT
+            value: '443'
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 49081
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          name: manager
+          ports:
+          - containerPort: 49081
+            name: probe
+            protocol: TCP
+          - containerPort: 18443
+            name: metrics
+            protocol: TCP
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: 49081
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          resources:
+            limits:
+              cpu: 1000m
+              memory: 768Mi
+            requests:
+              cpu: 100m
+              memory: 768Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+              - ALL
+        hostNetwork: true
+        imagePullSecrets:
+        - name: cilium-registry-creds
+        securityContext:
+          runAsNonRoot: true
+          seccompProfile:
+            type: RuntimeDefault
+        serviceAccountName: clife-controller-manager
+        terminationGracePeriodSeconds: 10
+        tolerations:
+        - operator: Exists
+namespace-cilium.yaml:
+  apiVersion: v1
+  kind: Namespace
+  metadata:
+    labels:
+      app.kubernetes.io/managed-by: kustomize
+      app.kubernetes.io/name: clife
+      control-plane: controller-manager
+      openshift.io/cluster-logging: 'true'
+      openshift.io/cluster-monitoring: 'true'
+      openshift.io/run-level: '0'
+      pod-security.kubernetes.io/audit: privileged
+    name: cilium
+operatorgroup-clife.yaml:
+  apiVersion: operators.coreos.com/v1alpha2
+  kind: OperatorGroup
+  metadata:
+    name: clife
+    namespace: cilium
+  spec: null
+role-clife-leader-election-role.yaml:
+  apiVersion: rbac.authorization.k8s.io/v1
+  kind: Role
+  metadata:
+    labels:
+      app.kubernetes.io/managed-by: kustomize
+      app.kubernetes.io/name: clife
+    name: clife-leader-election-role
+    namespace: cilium
+  rules:
+  - apiGroups:
+    - ''
+    resources:
+    - configmaps
+    verbs:
+    - get
+    - list
+    - watch
+    - create
+    - update
+    - patch
+    - delete
+  - apiGroups:
+    - coordination.k8s.io
+    resources:
+    - leases
+    verbs:
+    - get
+    - list
+    - watch
+    - create
+    - update
+    - patch
+    - delete
+  - apiGroups:
+    - ''
+    resources:
+    - events
+    verbs:
+    - create
+    - patch
+role-clife-prometheus-k8s.yaml:
+  apiVersion: rbac.authorization.k8s.io/v1
+  kind: Role
+  metadata:
+    name: clife-prometheus-k8s
+    namespace: cilium
+  rules:
+  - apiGroups:
+    - ''
+    resources:
+    - services
+    - endpoints
+    - pods
+    verbs:
+    - get
+    - list
+    - watch
+rolebinding-clife-leader-election-rolebinding.yaml:
+  apiVersion: rbac.authorization.k8s.io/v1
+  kind: RoleBinding
+  metadata:
+    labels:
+      app.kubernetes.io/managed-by: kustomize
+      app.kubernetes.io/name: clife
+    name: clife-leader-election-rolebinding
+    namespace: cilium
+  roleRef:
+    apiGroup: rbac.authorization.k8s.io
+    kind: Role
+    name: clife-leader-election-role
+  subjects:
+  - kind: ServiceAccount
+    name: clife-controller-manager
+    namespace: cilium
+rolebinding-clife-prometheus-k8s.yaml:
+  apiVersion: rbac.authorization.k8s.io/v1
+  kind: RoleBinding
+  metadata:
+    name: clife-prometheus-k8s
+    namespace: cilium
+  roleRef:
+    apiGroup: rbac.authorization.k8s.io
+    kind: Role
+    name: clife-prometheus-k8s
+  subjects:
+  - kind: ServiceAccount
+    name: prometheus-k8s
+    namespace: openshift-monitoring
+service-clife-metrics.yaml:
+  apiVersion: v1
+  kind: Service
+  metadata:
+    labels:
+      app.kubernetes.io/managed-by: kustomize
+      app.kubernetes.io/name: clife
+      control-plane: controller-manager
+    name: clife-metrics
+    namespace: cilium
+  spec:
+    ports:
+    - name: https
+      port: 8443
+      protocol: TCP
+      targetPort: 18443
+    selector:
+      control-plane: controller-manager
+serviceaccount-clife-controller-manager.yaml:
+  apiVersion: v1
+  imagePullSecrets:
+  - name: cilium-registry-creds
+  kind: ServiceAccount
+  metadata:
+    labels:
+      app.kubernetes.io/managed-by: kustomize
+      app.kubernetes.io/name: clife
+    name: clife-controller-manager
+    namespace: cilium

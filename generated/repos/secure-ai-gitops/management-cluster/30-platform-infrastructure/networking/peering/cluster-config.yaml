@@ -1,0 +1,62 @@
+apiVersion: isovalent.com/v1
+kind: IsovalentBGPClusterConfig
+metadata:
+  name: mgmt-kubeapi-bgp
+  annotations:
+    argocd.argoproj.io/sync-wave: '1'
+spec:
+  nodeSelector:
+    matchExpressions:
+    - key: kubernetes.io/hostname
+      operator: In
+      values:
+      - example-management-mgmt-1
+      - example-management-mgmt-2
+      - example-management-mgmt-3
+  bgpInstances:
+  - name: mgmt-tenant-a-kube-api-peering
+    localASN: 64531
+    peers:
+    - name: aci-vlan2401-peer-1
+      peerAddress: 192.0.2.65
+      peerASN: 64530
+      peerConfigRef:
+        name: mgmt-tenant-a-kube-api-peering-peer-config
+    - name: aci-vlan2401-peer-2
+      peerAddress: 192.0.2.66
+      peerASN: 64530
+      peerConfigRef:
+        name: mgmt-tenant-a-kube-api-peering-peer-config
+    - name: aci-vlan2401-ipv6-peer-1
+      peerAddress: 2001:db8:20:1::1
+      peerASN: 64530
+      peerConfigRef:
+        name: mgmt-tenant-a-kube-api-peering-peer-config-ipv6
+    - name: aci-vlan2401-ipv6-peer-2
+      peerAddress: 2001:db8:20:1::2
+      peerASN: 64530
+      peerConfigRef:
+        name: mgmt-tenant-a-kube-api-peering-peer-config-ipv6
+  - name: mgmt-tenant-b-kube-api-peering
+    localASN: 64533
+    peers:
+    - name: aci-vlan2411-peer-1
+      peerAddress: 192.0.2.113
+      peerASN: 64530
+      peerConfigRef:
+        name: mgmt-tenant-b-kube-api-peering-peer-config
+    - name: aci-vlan2411-peer-2
+      peerAddress: 192.0.2.114
+      peerASN: 64530
+      peerConfigRef:
+        name: mgmt-tenant-b-kube-api-peering-peer-config
+    - name: aci-vlan2411-ipv6-peer-1
+      peerAddress: 2001:db8:21:1::1
+      peerASN: 64530
+      peerConfigRef:
+        name: mgmt-tenant-b-kube-api-peering-peer-config-ipv6
+    - name: aci-vlan2411-ipv6-peer-2
+      peerAddress: 2001:db8:21:1::2
+      peerASN: 64530
+      peerConfigRef:
+        name: mgmt-tenant-b-kube-api-peering-peer-config-ipv6

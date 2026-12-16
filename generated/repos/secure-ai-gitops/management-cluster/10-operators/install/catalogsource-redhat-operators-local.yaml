@@ -1,0 +1,12 @@
+apiVersion: operators.coreos.com/v1alpha1
+kind: CatalogSource
+metadata:
+  name: redhat-operators-local
+  namespace: openshift-marketplace
+spec:
+  displayName: Mirrored Red Hat operators
+  publisher: Red Hat
+  sourceType: grpc
+  image: mirror.example.com:5000/redhat/redhat-operator-index:v4.22
+  grpcPodConfig:
+    securityContextConfig: restricted

@@ -1,0 +1,12 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: smoke-test-certificate
+  namespace: example-certificates
+spec:
+  secretName: smoke-test-tls
+  issuerRef:
+    name: example-bootstrap
+    kind: Issuer
+  dnsNames:
+  - smoke.example.com

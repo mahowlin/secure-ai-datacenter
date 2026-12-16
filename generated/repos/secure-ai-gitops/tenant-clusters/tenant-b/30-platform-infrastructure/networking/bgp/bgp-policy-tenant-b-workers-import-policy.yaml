@@ -1,0 +1,16 @@
+apiVersion: isovalent.com/v1
+kind: IsovalentBGPPolicy
+metadata:
+  name: tenant-b-tenant-b-workers-import-policy
+  annotations:
+    argocd.argoproj.io/sync-wave: '20'
+spec:
+  import:
+    statements:
+    - actions:
+        routeAction: Accept
+      conditions:
+        prefixesV4:
+          matchType: Or
+          matches:
+          - prefix: 192.0.2.97/32

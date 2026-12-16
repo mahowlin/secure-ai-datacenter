@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: '-5'
+  labels:
+    app.kubernetes.io/name: multicluster-engine
+  name: multicluster-engine

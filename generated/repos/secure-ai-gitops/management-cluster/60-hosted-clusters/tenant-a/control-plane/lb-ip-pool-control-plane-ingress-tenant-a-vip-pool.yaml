@@ -1,0 +1,13 @@
+apiVersion: cilium.io/v2
+kind: CiliumLoadBalancerIPPool
+metadata:
+  name: control-plane-ingress-tenant-a-vip-pool
+  annotations:
+    argocd.argoproj.io/sync-wave: '2'
+spec:
+  blocks:
+  - cidr: 192.0.2.81/32
+  - cidr: 2001:db8:20:2::81/128
+  serviceSelector:
+    matchLabels:
+      gitops.example.com/control-plane-ingress: tenant-a

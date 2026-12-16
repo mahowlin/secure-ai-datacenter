@@ -1,0 +1,14 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: platform-operators
+  namespace: openshift-gitops
+spec:
+  project: default
+  source:
+    repoURL: https://git.example.com/platform/secure-ai-gitops.git
+    targetRevision: main
+    path: management-cluster/10-operators/install
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: default

@@ -1,0 +1,496 @@
+apic:
+  tenants:
+  - name: tenant-a
+    vrfs:
+    - name: tenant-a
+    l3outs:
+    - name: tenant-a-l2bridge
+      vrf: tenant-a
+      domain: example-management-routed
+      bgp: {}
+      import_route_control_enforcement: true
+      node_profiles:
+      - name: tenant-leaves
+        nodes:
+        - node_id: 101
+          pod_id: 1
+          router_id: 192.0.2.56
+          router_id_as_loopback: false
+        - node_id: 102
+          pod_id: 1
+          router_id: 192.0.2.57
+          router_id_as_loopback: false
+        interface_profiles:
+        - name: api
+          interfaces:
+          - node_id: 101
+            pod_id: 1
+            svi: true
+            floating_svi: true
+            vlan: 2401
+            scope: vrf
+            ip: 192.0.2.65/28
+            ip_shared: 2001:db8:20:1::1/64
+            paths:
+            - physical_domain: example-management-hosts
+              floating_ip: 192.0.2.67/28
+            bgp_peers:
+            - ip: 192.0.2.70
+              local_as: 64530
+              remote_as: 64531
+              bfd: true
+              unicast_address_family: true
+              multicast_address_family: false
+            - ip: 2001:db8:20:1::6
+              local_as: 64530
+              remote_as: 64531
+              bfd: true
+              unicast_address_family: true
+              multicast_address_family: false
+            - ip: 192.0.2.71
+              local_as: 64530
+              remote_as: 64531
+              bfd: true
+              unicast_address_family: true
+              multicast_address_family: false
+            - ip: 2001:db8:20:1::7
+              local_as: 64530
+              remote_as: 64531
+              bfd: true
+              unicast_address_family: true
+              multicast_address_family: false
+            - ip: 192.0.2.72
+              local_as: 64530
+              remote_as: 64531
+              bfd: true
+              unicast_address_family: true
+              multicast_address_family: false
+            - ip: 2001:db8:20:1::8
+              local_as: 64530
+              remote_as: 64531
+              bfd: true
+              unicast_address_family: true
+              multicast_address_family: false
+          - node_id: 102
+            pod_id: 1
+            svi: true
+            floating_svi: true
+            vlan: 2401
+            scope: vrf
+            ip: 192.0.2.66/28
+            ip_shared: 2001:db8:20:1::2/64
+            paths:
+            - physical_domain: example-management-hosts
+              floating_ip: 192.0.2.67/28
+            bgp_peers:
+            - ip: 192.0.2.70
+              local_as: 64530
+              remote_as: 64531
+              bfd: true
+              unicast_address_family: true
+              multicast_address_family: false
+            - ip: 2001:db8:20:1::6
+              local_as: 64530
+              remote_as: 64531
+              bfd: true
+              unicast_address_family: true
+              multicast_address_family: false
+            - ip: 192.0.2.71
+              local_as: 64530
+              remote_as: 64531
+              bfd: true
+              unicast_address_family: true
+              multicast_address_family: false
+            - ip: 2001:db8:20:1::7
+              local_as: 64530
+              remote_as: 64531
+              bfd: true
+              unicast_address_family: true
+              multicast_address_family: false
+            - ip: 192.0.2.72
+              local_as: 64530
+              remote_as: 64531
+              bfd: true
+              unicast_address_family: true
+              multicast_address_family: false
+            - ip: 2001:db8:20:1::8
+              local_as: 64530
+              remote_as: 64531
+              bfd: true
+              unicast_address_family: true
+              multicast_address_family: false
+          bfd_policy: management-bfd
+        - name: workers
+          interfaces:
+          - node_id: 101
+            pod_id: 1
+            svi: true
+            floating_svi: true
+            vlan: 2402
+            scope: vrf
+            ip: 198.51.100.1/26
+            ip_shared: 2001:db8:30:1::1/64
+            paths:
+            - physical_domain: example-management-hosts
+              floating_ip: 198.51.100.3/26
+            bgp_peers:
+            - ip: 198.51.100.0/26
+              local_as: 64530
+              remote_as: 64532
+              bfd: false
+              unicast_address_family: true
+              multicast_address_family: false
+            - ip: 2001:db8:30:1::/64
+              local_as: 64530
+              remote_as: 64532
+              bfd: false
+              unicast_address_family: true
+              multicast_address_family: false
+          - node_id: 102
+            pod_id: 1
+            svi: true
+            floating_svi: true
+            vlan: 2402
+            scope: vrf
+            ip: 198.51.100.2/26
+            ip_shared: 2001:db8:30:1::2/64
+            paths:
+            - physical_domain: example-management-hosts
+              floating_ip: 198.51.100.3/26
+            bgp_peers:
+            - ip: 198.51.100.0/26
+              local_as: 64530
+              remote_as: 64532
+              bfd: false
+              unicast_address_family: true
+              multicast_address_family: false
+            - ip: 2001:db8:30:1::/64
+              local_as: 64530
+              remote_as: 64532
+              bfd: false
+              unicast_address_family: true
+              multicast_address_family: false
+          nd_interface_policy: worker-router-advertisements
+      external_endpoint_groups:
+      - name: hosted-api
+        subnets:
+        - prefix: 192.0.2.81/32
+          import_security: true
+          import_route_control: true
+          export_route_control: true
+        - prefix: 2001:db8:20:2::81/128
+          import_security: true
+          import_route_control: true
+          export_route_control: true
+        contracts:
+          consumers:
+          - tenant-web
+          providers:
+          - tenant-web
+      - name: applications
+        subnets:
+        - prefix: 198.51.100.65/32
+          import_security: true
+          import_route_control: true
+          export_route_control: true
+        - prefix: 2001:db8:30:2::65/128
+          import_security: true
+          import_route_control: true
+          export_route_control: true
+        contracts:
+          consumers:
+          - tenant-web
+          providers:
+          - tenant-web
+      - name: worker-link
+        subnets:
+        - prefix: 198.51.100.0/26
+          import_security: true
+          import_route_control: true
+          export_route_control: true
+        - prefix: 2001:db8:30:1::/64
+          import_security: true
+          import_route_control: true
+          export_route_control: true
+        contracts:
+          consumers:
+          - tenant-web
+          providers:
+          - tenant-web
+    policies:
+      bfd_interface_policies:
+      - name: management-bfd
+        detection_multiplier: 5
+        min_tx_interval: 999
+        min_rx_interval: 999
+      nd_interface_policies:
+      - name: worker-router-advertisements
+        controller_state: []
+        router_lifetime: 1800
+    filters:
+    - name: tenant-web
+      entries:
+      - name: tcp-80
+        ethertype: ip
+        protocol: tcp
+        destination_from_port: 80
+        destination_to_port: 80
+      - name: tcp-443
+        ethertype: ip
+        protocol: tcp
+        destination_from_port: 443
+        destination_to_port: 443
+    contracts:
+    - name: tenant-web
+      scope: context
+      subjects:
+      - name: https
+        filters:
+        - filter: tenant-web
+  - name: tenant-b
+    vrfs:
+    - name: tenant-b
+    l3outs:
+    - name: tenant-b-l2bridge
+      vrf: tenant-b
+      domain: example-management-routed
+      bgp: {}
+      import_route_control_enforcement: true
+      node_profiles:
+      - name: tenant-leaves
+        nodes:
+        - node_id: 101
+          pod_id: 1
+          router_id: 192.0.2.56
+          router_id_as_loopback: false
+        - node_id: 102
+          pod_id: 1
+          router_id: 192.0.2.57
+          router_id_as_loopback: false
+        interface_profiles:
+        - name: api
+          interfaces:
+          - node_id: 101
+            pod_id: 1
+            svi: true
+            floating_svi: true
+            vlan: 2411
+            scope: vrf
+            ip: 192.0.2.113/28
+            ip_shared: 2001:db8:21:1::1/64
+            paths:
+            - physical_domain: example-management-hosts
+              floating_ip: 192.0.2.115/28
+            bgp_peers:
+            - ip: 192.0.2.118
+              local_as: 64530
+              remote_as: 64533
+              bfd: true
+              unicast_address_family: true
+              multicast_address_family: false
+            - ip: 2001:db8:21:1::6
+              local_as: 64530
+              remote_as: 64533
+              bfd: true
+              unicast_address_family: true
+              multicast_address_family: false
+            - ip: 192.0.2.119
+              local_as: 64530
+              remote_as: 64533
+              bfd: true
+              unicast_address_family: true
+              multicast_address_family: false
+            - ip: 2001:db8:21:1::7
+              local_as: 64530
+              remote_as: 64533
+              bfd: true
+              unicast_address_family: true
+              multicast_address_family: false
+            - ip: 192.0.2.120
+              local_as: 64530
+              remote_as: 64533
+              bfd: true
+              unicast_address_family: true
+              multicast_address_family: false
+            - ip: 2001:db8:21:1::8
+              local_as: 64530
+              remote_as: 64533
+              bfd: true
+              unicast_address_family: true
+              multicast_address_family: false
+          - node_id: 102
+            pod_id: 1
+            svi: true
+            floating_svi: true
+            vlan: 2411
+            scope: vrf
+            ip: 192.0.2.114/28
+            ip_shared: 2001:db8:21:1::2/64
+            paths:
+            - physical_domain: example-management-hosts
+              floating_ip: 192.0.2.115/28
+            bgp_peers:
+            - ip: 192.0.2.118
+              local_as: 64530
+              remote_as: 64533
+              bfd: true
+              unicast_address_family: true
+              multicast_address_family: false
+            - ip: 2001:db8:21:1::6
+              local_as: 64530
+              remote_as: 64533
+              bfd: true
+              unicast_address_family: true
+              multicast_address_family: false
+            - ip: 192.0.2.119
+              local_as: 64530
+              remote_as: 64533
+              bfd: true
+              unicast_address_family: true
+              multicast_address_family: false
+            - ip: 2001:db8:21:1::7
+              local_as: 64530
+              remote_as: 64533
+              bfd: true
+              unicast_address_family: true
+              multicast_address_family: false
+            - ip: 192.0.2.120
+              local_as: 64530
+              remote_as: 64533
+              bfd: true
+              unicast_address_family: true
+              multicast_address_family: false
+            - ip: 2001:db8:21:1::8
+              local_as: 64530
+              remote_as: 64533
+              bfd: true
+              unicast_address_family: true
+              multicast_address_family: false
+          bfd_policy: management-bfd
+        - name: workers
+          interfaces:
+          - node_id: 101
+            pod_id: 1
+            svi: true
+            floating_svi: true
+            vlan: 2412
+            scope: vrf
+            ip: 198.51.100.129/26
+            ip_shared: 2001:db8:31:1::1/64
+            paths:
+            - physical_domain: example-management-hosts
+              floating_ip: 198.51.100.131/26
+            bgp_peers:
+            - ip: 198.51.100.128/26
+              local_as: 64530
+              remote_as: 64534
+              bfd: false
+              unicast_address_family: true
+              multicast_address_family: false
+            - ip: 2001:db8:31:1::/64
+              local_as: 64530
+              remote_as: 64534
+              bfd: false
+              unicast_address_family: true
+              multicast_address_family: false
+          - node_id: 102
+            pod_id: 1
+            svi: true
+            floating_svi: true
+            vlan: 2412
+            scope: vrf
+            ip: 198.51.100.130/26
+            ip_shared: 2001:db8:31:1::2/64
+            paths:
+            - physical_domain: example-management-hosts
+              floating_ip: 198.51.100.131/26
+            bgp_peers:
+            - ip: 198.51.100.128/26
+              local_as: 64530
+              remote_as: 64534
+              bfd: false
+              unicast_address_family: true
+              multicast_address_family: false
+            - ip: 2001:db8:31:1::/64
+              local_as: 64530
+              remote_as: 64534
+              bfd: false
+              unicast_address_family: true
+              multicast_address_family: false
+          nd_interface_policy: worker-router-advertisements
+      external_endpoint_groups:
+      - name: hosted-api
+        subnets:
+        - prefix: 192.0.2.97/32
+          import_security: true
+          import_route_control: true
+          export_route_control: true
+        - prefix: 2001:db8:21:2::81/128
+          import_security: true
+          import_route_control: true
+          export_route_control: true
+        contracts:
+          consumers:
+          - tenant-web
+          providers:
+          - tenant-web
+      - name: applications
+        subnets:
+        - prefix: 198.51.100.193/32
+          import_security: true
+          import_route_control: true
+          export_route_control: true
+        - prefix: 2001:db8:31:2::65/128
+          import_security: true
+          import_route_control: true
+          export_route_control: true
+        contracts:
+          consumers:
+          - tenant-web
+          providers:
+          - tenant-web
+      - name: worker-link
+        subnets:
+        - prefix: 198.51.100.128/26
+          import_security: true
+          import_route_control: true
+          export_route_control: true
+        - prefix: 2001:db8:31:1::/64
+          import_security: true
+          import_route_control: true
+          export_route_control: true
+        contracts:
+          consumers:
+          - tenant-web
+          providers:
+          - tenant-web
+    policies:
+      bfd_interface_policies:
+      - name: management-bfd
+        detection_multiplier: 5
+        min_tx_interval: 999
+        min_rx_interval: 999
+      nd_interface_policies:
+      - name: worker-router-advertisements
+        controller_state: []
+        router_lifetime: 1800
+    filters:
+    - name: tenant-web
+      entries:
+      - name: tcp-80
+        ethertype: ip
+        protocol: tcp
+        destination_from_port: 80
+        destination_to_port: 80
+      - name: tcp-443
+        ethertype: ip
+        protocol: tcp
+        destination_from_port: 443
+        destination_to_port: 443
+    contracts:
+    - name: tenant-web
+      scope: context
+      subjects:
+      - name: https
+        filters:
+        - filter: tenant-web

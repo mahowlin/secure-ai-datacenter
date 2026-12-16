@@ -1,0 +1,34 @@
+apiVersion: isovalent.com/v1
+kind: IsovalentBGPClusterConfig
+metadata:
+  name: tenant-a-bgp
+  annotations:
+    argocd.argoproj.io/sync-wave: '20'
+spec:
+  nodeSelector:
+    matchLabels:
+      kubernetes.io/os: linux
+  bgpInstances:
+  - name: tenant-a-tenant-a-workers
+    localASN: 64532
+    peers:
+    - name: aci-vlan2402-peer-1
+      peerAddress: 198.51.100.1
+      peerASN: 64530
+      peerConfigRef:
+        name: tenant-a-tenant-a-workers-peer-config
+    - name: aci-vlan2402-peer-2
+      peerAddress: 198.51.100.2
+      peerASN: 64530
+      peerConfigRef:
+        name: tenant-a-tenant-a-workers-peer-config
+    - name: aci-vlan2402-ipv6-peer-1
+      peerAddress: 2001:db8:30:1::1
+      peerASN: 64530
+      peerConfigRef:
+        name: tenant-a-tenant-a-workers-peer-config-ipv6
+    - name: aci-vlan2402-ipv6-peer-2
+      peerAddress: 2001:db8:30:1::2
+      peerASN: 64530
+      peerConfigRef:
+        name: tenant-a-tenant-a-workers-peer-config-ipv6

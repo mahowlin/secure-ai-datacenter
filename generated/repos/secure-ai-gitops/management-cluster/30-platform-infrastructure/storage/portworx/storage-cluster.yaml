@@ -1,0 +1,15 @@
+apiVersion: core.libopenstorage.org/v1
+kind: StorageCluster
+metadata:
+  name: example-storage
+  namespace: portworx
+spec:
+  image: mirror.example.com:5000/portworx/oci-monitor:site-approved-release
+  csi:
+    enabled: true
+  kvdb:
+    internal: true
+  storage:
+    useAll: false
+    devices:
+    - /dev/disk/by-id/site-approved-portworx-disk

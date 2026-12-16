@@ -1,0 +1,29 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: hubble-timescape-export
+  namespace: timescape
+  labels:
+    helm.sh/chart: hubble-timescape-1.18.1
+    app.kubernetes.io/name: hubble-timescape-lite
+    app.kubernetes.io/instance: hubble-timescape-lite-timescape
+    app.kubernetes.io/component: lite
+    app.kubernetes.io/part-of: hubble-timescape
+    app.kubernetes.io/version: 1.18.1
+    app.kubernetes.io/managed-by: Helm
+spec:
+  type: ClusterIP
+  ports:
+  - protocol: TCP
+    name: push
+    targetPort: push
+    port: 4260
+  - protocol: TCP
+    name: stream
+    targetPort: stream
+    port: 4261
+  selector:
+    app.kubernetes.io/name: hubble-timescape-lite
+    app.kubernetes.io/instance: hubble-timescape-lite-timescape
+    app.kubernetes.io/component: lite
+    app.kubernetes.io/part-of: hubble-timescape

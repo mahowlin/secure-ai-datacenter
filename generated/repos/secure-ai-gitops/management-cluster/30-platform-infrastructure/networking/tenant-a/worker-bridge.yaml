@@ -1,0 +1,31 @@
+apiVersion: nmstate.io/v1
+kind: NodeNetworkConfigurationPolicy
+metadata:
+  name: vlan-2402-tenant-a-workers
+  annotations:
+    argocd.argoproj.io/sync-wave: '-2'
+spec:
+  nodeSelector:
+    gitops.example.com/transport: enabled
+  desiredState:
+    interfaces:
+    - name: bond1.2402
+      type: vlan
+      state: up
+      vlan:
+        base-iface: bond1
+        id: 2402
+      ipv4:
+        enabled: false
+      ipv6:
+        enabled: false
+    - name: br-2402
+      type: linux-bridge
+      state: up
+      bridge:
+        port:
+        - name: bond1.2402
+      ipv4:
+        enabled: false
+      ipv6:
+        enabled: false

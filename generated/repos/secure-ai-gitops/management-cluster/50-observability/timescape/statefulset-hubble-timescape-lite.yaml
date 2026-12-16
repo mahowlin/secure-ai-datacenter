@@ -1,0 +1,176 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: hubble-timescape-lite
+  namespace: timescape
+  labels:
+    helm.sh/chart: hubble-timescape-1.18.1
+    app.kubernetes.io/name: hubble-timescape-lite
+    app.kubernetes.io/instance: hubble-timescape-lite-timescape
+    app.kubernetes.io/component: lite
+    app.kubernetes.io/part-of: hubble-timescape
+    app.kubernetes.io/version: 1.18.1
+    app.kubernetes.io/managed-by: Helm
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: hubble-timescape-lite
+      app.kubernetes.io/instance: hubble-timescape-lite-timescape
+      app.kubernetes.io/component: lite
+      app.kubernetes.io/part-of: hubble-timescape
+  serviceName: hubble-timescape-lite
+  template:
+    metadata:
+      annotations:
+        hubble-timescape-lite-config-configmap-checksum: 62d04d6c081eafdcb828619f48be5b717b1665b3335d7dd0749995aa7b44f210
+        hubble-timescape-lite-clickhouse-settings-configmap-checksum: 4195302e35dba3bc91b7e46728066f8e4633479e844596faf9616845b69e17cc
+      labels:
+        app.kubernetes.io/name: hubble-timescape-lite
+        app.kubernetes.io/instance: hubble-timescape-lite-timescape
+        app.kubernetes.io/component: lite
+        app.kubernetes.io/part-of: hubble-timescape
+        hubble-timescape-lite-clickhouse: 'true'
+    spec:
+      serviceAccountName: hubble-timescape-lite
+      securityContext:
+        fsGroup: 65532
+        seccompProfile:
+          type: RuntimeDefault
+      priorityClassName: null
+      containers:
+      - name: clickhouse
+        env:
+        - name: CLICKHOUSE_SKIP_USER_SETUP
+          value: '1'
+        terminationMessagePolicy: FallbackToLogsOnError
+        volumeMounts:
+        - mountPath: /etc/clickhouse-server/config.d/
+          name: clickhouse-config
+          readOnly: true
+        - mountPath: /etc/clickhouse-server/users.d/
+          name: clickhouse-user
+          readOnly: true
+        - name: clickhouse-data
+          mountPath: /var/lib/clickhouse
+        readinessProbe:
+          httpGet:
+            path: /ping
+            port: ch-http
+            scheme: HTTP
+        livenessProbe:
+          httpGet:
+            path: /ping
+            port: ch-http
+            scheme: HTTP
+          initialDelaySeconds: 60
+          periodSeconds: 3
+        ports:
+        - containerPort: 8123
+          name: ch-http
+          protocol: TCP
+        - containerPort: 8001
+          name: ch-metrics
+          protocol: TCP
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          runAsGroup: 101
+          runAsNonRoot: true
+          runAsUser: 101
+          seccompProfile:
+            type: RuntimeDefault
+        image: quay.io/isovalent/clickhouse-server:25.8.11.66-alpine@sha256:32a477a44e92a37347e6df7684a1e6cce01f5af73d356e03ca13383da0bdf8b3
+      - name: timescape
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          privileged: false
+          runAsGroup: 65532
+          runAsNonRoot: true
+          runAsUser: 65532
+          seccompProfile:
+            type: RuntimeDefault
+        imagePullPolicy: IfNotPresent
+        terminationMessagePolicy: FallbackToLogsOnError
+        command:
+        - /usr/bin/hubble-timescape
+        args:
+        - run
+        env:
+        - name: HUBBLE_TIMESCAPE_CLICKHOUSE_USERNAME
+          value: timescape_lite
+        - name: HUBBLE_TIMESCAPE_DSN
+          value: clickhouse://localhost:9000/hubble?dial_timeout=10s
+        ports:
+        - name: health-grpc
+          containerPort: 8083
+          protocol: TCP
+        - name: server-grpc
+          containerPort: 4244
+          protocol: TCP
+        - name: push
+          containerPort: 4260
+          protocol: TCP
+        - name: stream
+          containerPort: 4261
+          protocol: TCP
+        - name: metrics
+          containerPort: 9090
+          protocol: TCP
+        - name: pprof
+          containerPort: 6060
+          protocol: TCP
+        startupProbe:
+          grpc:
+            port: 8083
+          failureThreshold: 32
+        readinessProbe:
+          grpc:
+            port: 8083
+        livenessProbe:
+          grpc:
+            port: 8083
+        resources: {}
+        volumeMounts:
+        - mountPath: /etc/hubble-timescape
+          name: config
+          readOnly: true
+        image: mirror.example.com:5000/isovalent/hubble-timescape-lite:v1.18.1
+      volumes:
+      - name: config
+        configMap:
+          name: hubble-timescape-lite-config
+          items:
+          - key: config.yaml
+            path: config.yaml
+      - configMap:
+          name: hubble-timescape-lite-clickhouse-settings
+          items:
+          - key: clickhouse-settings.xml
+            path: clickhouse-settings.xml
+        name: clickhouse-config
+      - configMap:
+          name: hubble-timescape-lite-clickhouse-settings
+          items:
+          - key: clickhouse-profiles.xml
+            path: clickhouse-profiles.xml
+          - key: clickhouse-users.xml
+            path: clickhouse-user.xml
+        name: clickhouse-user
+      - name: clickhouse-data
+        emptyDir: {}
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchExpressions:
+              - key: app.kubernetes.io/name
+                operator: In
+                values:
+                - hubble-timescape-clickhouse
+            topologyKey: kubernetes.io/hostname

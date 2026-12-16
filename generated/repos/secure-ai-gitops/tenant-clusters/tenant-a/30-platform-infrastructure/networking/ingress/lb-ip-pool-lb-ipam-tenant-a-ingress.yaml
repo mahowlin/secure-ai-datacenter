@@ -1,0 +1,16 @@
+apiVersion: cilium.io/v2
+kind: CiliumLoadBalancerIPPool
+metadata:
+  name: lb-ipam-tenant-a-ingress
+  annotations:
+    argocd.argoproj.io/sync-wave: '21'
+  labels:
+    io.cilium/lb-pool: tenant-a-ingress
+    traffic-class: ingress
+spec:
+  blocks:
+  - cidr: 198.51.100.64/28
+  - cidr: 2001:db8:30:2::/112
+  serviceSelector:
+    matchLabels:
+      io.cilium/lb-pool: tenant-a-ingress

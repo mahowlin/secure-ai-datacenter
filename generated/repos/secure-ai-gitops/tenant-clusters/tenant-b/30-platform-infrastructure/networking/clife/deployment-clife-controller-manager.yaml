@@ -1,0 +1,97 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/managed-by: kustomize
+    app.kubernetes.io/name: clife
+    control-plane: controller-manager
+  name: clife-controller-manager
+  namespace: cilium
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      control-plane: controller-manager
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      annotations:
+        kubectl.kubernetes.io/default-container: manager
+      labels:
+        control-plane: controller-manager
+    spec:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: kubernetes.io/arch
+                operator: In
+                values:
+                - amd64
+                - arm64
+              - key: kubernetes.io/os
+                operator: In
+                values:
+                - linux
+      containers:
+      - args:
+        - --health-probe-bind-address=:49081
+        - --metrics-bind-address=:18443
+        - --leader-elect
+        command:
+        - /clife-manager
+        env:
+        - name: NAMESPACE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.namespace
+        - name: KUBERNETES_SERVICE_PORT
+          value: '443'
+        - name: KUBERNETES_SERVICE_HOST
+          value: api.tenant-b.example.com
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 49081
+          initialDelaySeconds: 15
+          periodSeconds: 20
+        name: manager
+        ports:
+        - containerPort: 49081
+          name: probe
+          protocol: TCP
+        - containerPort: 18443
+          name: metrics
+          protocol: TCP
+        readinessProbe:
+          httpGet:
+            path: /readyz
+            port: 49081
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        resources:
+          limits:
+            cpu: 1000m
+            memory: 768Mi
+          requests:
+            cpu: 100m
+            memory: 768Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        image: containers.isovalent.com/clife:v1.19.11-cee.1@sha256:bf6a5f4bf65ca2ade8de249f954fba2f1505db8357079ac20acd6ac12f0a7827
+      hostNetwork: true
+      imagePullSecrets:
+      - name: cilium-registry-creds
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: clife-controller-manager
+      terminationGracePeriodSeconds: 10
+      tolerations:
+      - operator: Exists

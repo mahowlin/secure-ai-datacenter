@@ -1,11 +1,11 @@
-# Tests
+# Renderer validation
 
-`tests/` checks the input contracts, the renderer, and the profile schema. `golden/` holds renderer output the parity checks compare against. Nothing here needs a cluster.
-
-From the repository root:
+With dependencies installed as described in [README](../README.md), run
 
 ```bash
-python3 -m unittest discover -s tests
+python -m unittest discover -s tests -v
 ```
 
-The [documentation index](../docs/README.md) separates what these tests prove from what a rendered file, a delivery, or a running cluster would still have to show.
+The integration tests edit real input files in a temporary directory, run all four
+renderers, verify the changed Fabric, Compute and GitOps fields, and test rejection
+of invalid input and semantically altered output. The tests use no cluster credentials.

@@ -1,0 +1,7 @@
+apiVersion: k8s.cni.cncf.io/v1
+kind: NetworkAttachmentDefinition
+metadata:
+  name: tenant-a-workers
+  namespace: tenant-a-dhcp
+spec:
+  config: '{"cniVersion":"0.3.1","name":"tenant-a-workers","type":"cnv-bridge","bridge":"br-2402"}'

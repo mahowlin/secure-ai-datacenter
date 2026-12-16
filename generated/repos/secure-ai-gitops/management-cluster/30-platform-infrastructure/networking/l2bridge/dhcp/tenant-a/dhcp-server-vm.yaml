@@ -1,0 +1,50 @@
+apiVersion: kubevirt.io/v1
+kind: VirtualMachine
+metadata:
+  name: worker-dhcp
+  namespace: tenant-a-dhcp
+spec:
+  runStrategy: Manual
+  template:
+    metadata:
+      labels:
+        app: worker-dhcp
+    spec:
+      domain:
+        resources:
+          requests:
+            memory: 1Gi
+        devices:
+          disks:
+          - name: boot
+            disk:
+              bus: virtio
+            bootOrder: 1
+          - name: leases
+            serial: DHCPLEASE
+            disk:
+              bus: virtio
+          - name: cloudinit
+            disk:
+              bus: virtio
+          interfaces:
+          - name: worker
+            bridge: {}
+      networks:
+      - name: worker
+        multus:
+          networkName: tenant-a-workers
+      volumes:
+      - name: boot
+        persistentVolumeClaim:
+          claimName: dhcp-rhel-boot
+      - name: leases
+        persistentVolumeClaim:
+          claimName: dhcp-lease-state
+      - name: cloudinit
+        cloudInitNoCloud:
+          secretRef:
+            name: dhcp-cloud-init
+          networkData: "version: 2\nethernets:\n  eth0:\n    dhcp4: false\n    dhcp6:\
+            \ false\n    accept-ra: false\n    addresses:\n    - 198.51.100.10/26\n\
+            \    routes:\n    - to: default\n      via: 198.51.100.3\n"

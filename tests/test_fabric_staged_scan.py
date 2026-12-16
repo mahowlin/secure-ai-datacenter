@@ -23,7 +23,7 @@ class StagedFabricScan(unittest.TestCase):
    self.assertTrue((old/'data/site-owned.yml').exists())
    self.assertFalse((stage/'data/example-tenant-b').exists())
    self.assertFalse((stage/'data/site-owned.yml').exists())
-   self.assertTrue((stage/'data/tenant-workloads/tenant-workloads.yml').exists())
+   self.assertTrue((stage/'data/example-management/tenants.yml').exists())
  def test_extra_old_identity_fails_exact_scan_check(self):
   with tempfile.TemporaryDirectory() as tmp:
    _,stage=self.stage(Path(tmp));extra=stage/'data/removed-tenant.yml';extra.write_text('apic: {}\n')

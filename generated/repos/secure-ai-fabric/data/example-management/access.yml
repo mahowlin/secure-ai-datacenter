@@ -1,0 +1,22 @@
+apic:
+  access_policies:
+    vlan_pools:
+    - name: example-management-vlans
+      allocation: static
+      ranges:
+      - from: 2400
+        to: 2400
+      - from: 2401
+        to: 2401
+      - from: 2402
+        to: 2402
+      - from: 2411
+        to: 2411
+      - from: 2412
+        to: 2412
+    physical_domains:
+    - name: example-management-hosts
+      vlan_pool: example-management-vlans
+    routed_domains:
+    - name: example-management-routed
+      vlan_pool: example-management-vlans

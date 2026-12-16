@@ -1,0 +1,74 @@
+apiVersion: cilium.io/v1alpha1
+kind: CiliumConfig
+metadata:
+  labels:
+    app.kubernetes.io/name: clife
+  name: ciliumconfig
+spec:
+  bpf:
+    masquerade: true
+  clusterHealthPort: 9940
+  cni:
+    binPath: /var/lib/cni/bin
+    confPath: /var/run/multus/cni/net.d
+    exclusive: false
+  enterprise:
+    bfd:
+      enabled: true
+    bgpControlPlane:
+      enabled: true
+      routeImport:
+        enabled: true
+    featureGate:
+      approved:
+      - EnterpriseBGPControlPlane
+      - BFD
+      - BGPRouteImport
+  envoy:
+    updateStrategy:
+      rollingUpdate:
+        maxUnavailable: 1
+      type: RollingUpdate
+  gatewayAPI:
+    enabled: false
+  hubble:
+    enabled: true
+    tls:
+      enabled: true
+  k8sServicePort: 443
+  kubeProxyReplacement: true
+  operator:
+    prometheus:
+      enabled: true
+      serviceMonitor:
+        enabled: false
+  prometheus:
+    enabled: true
+    serviceMonitor:
+      enabled: false
+  routingMode: tunnel
+  securityContext:
+    privileged: true
+  sessionAffinity: true
+  tunnelPort: 4788
+  tunnelProtocol: vxlan
+  updateStrategy:
+    rollingUpdate:
+      maxUnavailable: 1
+    type: RollingUpdate
+  ipv4:
+    enabled: true
+  ipv6:
+    enabled: true
+  cluster:
+    name: tenant-b
+  k8sServiceHost: api.tenant-b.example.com
+  ipam:
+    mode: cluster-pool
+    operator:
+      clusterPoolIPv4PodCIDRList:
+      - 203.0.113.192/26
+      clusterPoolIPv4MaskSize: 28
+      clusterPoolIPv6PodCIDRList:
+      - 2001:db8:200::/56
+      clusterPoolIPv6MaskSize: 64

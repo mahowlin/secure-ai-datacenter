@@ -1,0 +1,16 @@
+apiVersion: isovalent.com/v1
+kind: IsovalentBGPPolicy
+metadata:
+  name: mgmt-tenant-b-kube-api-peering-import-policy-ipv6
+  annotations:
+    argocd.argoproj.io/sync-wave: '1'
+spec:
+  import:
+    statements:
+    - actions:
+        routeAction: Accept
+      conditions:
+        prefixesV6:
+          matchType: Or
+          matches:
+          - prefix: 2001:db8:31:1::/64

@@ -1,0 +1,26 @@
+apiVersion: nmstate.io/v1
+kind: NodeNetworkConfigurationPolicy
+metadata:
+  name: bond1-tenant-transport
+  annotations:
+    argocd.argoproj.io/sync-wave: '-2'
+spec:
+  nodeSelector:
+    gitops.example.com/transport: enabled
+  desiredState:
+    interfaces:
+    - name: bond1
+      type: bond
+      state: up
+      link-aggregation:
+        mode: active-backup
+        options:
+          miimon: '100'
+          primary: eth2
+        port:
+        - eth2
+        - eth3
+      ipv4:
+        enabled: false
+      ipv6:
+        enabled: false

@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: kea-dhcp4
+  namespace: tenant-a-dhcp
+data:
+  kea-dhcp4.conf: "{\n  \"Dhcp4\": {\n    \"interfaces-config\": {\n      \"interfaces\"\
+    : [\n        \"eth0\"\n      ]\n    },\n    \"lease-database\": {\n      \"type\"\
+    : \"memfile\",\n      \"persist\": true,\n      \"name\": \"/var/lib/kea/kea-leases4.csv\"\
+    \n    },\n    \"valid-lifetime\": 3600,\n    \"renew-timer\": 900,\n    \"rebind-timer\"\
+    : 1800,\n    \"subnet4\": [\n      {\n        \"id\": 1,\n        \"subnet\":\
+    \ \"198.51.100.0/26\",\n        \"pools\": [\n          {\n            \"pool\"\
+    : \"198.51.100.16 - 198.51.100.47\"\n          }\n        ],\n        \"option-data\"\
+    : [\n          {\n            \"name\": \"routers\",\n            \"data\": \"\
+    198.51.100.3\"\n          },\n          {\n            \"name\": \"domain-name-servers\"\
+    ,\n            \"data\": \"192.0.2.53\"\n          }\n        ]\n      }\n   \
+    \ ]\n  }\n}\n"

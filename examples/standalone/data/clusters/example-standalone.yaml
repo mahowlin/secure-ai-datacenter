@@ -1,0 +1,14 @@
+name: example-standalone
+role: standalone
+networkCatalogue: example-site
+managementBond:
+  name: bond0
+  members: [eth0, eth1]
+tenantBond:
+  name: bond1
+  members: [eth2, eth3]
+nodes:
+  - addressOffset: 10
+    serial: EXAMPLE00001
+    macs: ['02:00:5e:10:00:01', '02:00:5e:10:00:02']
+    rootDevice: /dev/disk/by-id/example-standalone-1

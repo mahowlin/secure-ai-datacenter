@@ -1,0 +1,30 @@
+apiVersion: nmstate.io/v1
+kind: NodeNetworkConfigurationPolicy
+metadata:
+  name: vlan-2401-tenant-a-kube-api-peering-mgmt-3
+  annotations:
+    argocd.argoproj.io/sync-wave: '-2'
+spec:
+  nodeSelector:
+    kubernetes.io/hostname: example-management-mgmt-3
+  desiredState:
+    interfaces:
+    - name: bond1.2401
+      type: vlan
+      state: up
+      vlan:
+        base-iface: bond1
+        id: 2401
+      ipv4:
+        enabled: true
+        dhcp: false
+        address:
+        - ip: 192.0.2.72
+          prefix-length: 28
+      ipv6:
+        enabled: true
+        dhcp: false
+        address:
+        - ip: 2001:db8:20:1::8
+          prefix-length: 64
+        autoconf: false
